@@ -629,6 +629,44 @@ theorem order_lower {N n : ℕ} (hn : 1 ≤ n) (hN : N ≤ n ^ 2) (hnN : 2 * n �
     _ ≤ (8 * m : ℝ) ^ (-(m : ℝ)) :=
         Real.rpow_le_rpow_of_nonpos h8 (by linarith) (by linarith)
 
+/-! ### The largest excess -/
+
+open Classical in
+/-- The largest number of vertices of a set of maximum degree at most `n` in the `N`-cube. -/
+noncomputable def maxSize (N n : ℕ) : ℕ :=
+  ((univ : Finset (Finset (Cube N))).filter fun S => MaxDeg S n).sup Finset.card
+
+/-- `exc(N,n)`: the largest excess of a set of maximum degree at most `n` in the `N`-cube. -/
+noncomputable def exc (N n : ℕ) : ℝ := (maxSize N n : ℝ) / 2 ^ N - 1 / 2
+
+open Classical in
+lemma card_le_maxSize {N n : ℕ} {S : Finset (Cube N)} (hS : MaxDeg S n) :
+    S.card ≤ maxSize N n := by
+  unfold maxSize
+  exact Finset.le_sup (f := Finset.card) (mem_filter.2 ⟨mem_univ S, hS⟩)
+
+/-- The excess of every set of maximum degree at most `n` is at most `exc N n`. -/
+theorem excess_le_exc {N n : ℕ} {S : Finset (Cube N)} (hS : MaxDeg S n) :
+    (S.card : ℝ) / 2 ^ N - 1 / 2 ≤ exc N n := by
+  unfold exc
+  have h : (S.card : ℝ) ≤ maxSize N n := by exact_mod_cast card_le_maxSize hS
+  have h2 : (0 : ℝ) < 2 ^ N := by positivity
+  linarith [div_le_div_of_nonneg_right h h2.le]
+
+/-- Theorem A(b) for `exc`: for `n ^ 2 ≥ N > n` and `m = ⌈N / n⌉` we have
+`exc(N,n) ≥ (8 m) ^ (-m)`. -/
+theorem exc_lower_explicit {N n m : ℕ} (hn : 1 ≤ n) (hnN : n < N) (hN : N ≤ n ^ 2)
+    (hm : m = ⌈(N : ℝ) / n⌉₊) : 1 / (8 * m : ℝ) ^ m ≤ exc N n := by
+  obtain ⟨S, h, -, hc⟩ := construction_lower hn hnN hN hm
+  exact le_trans hc (excess_le_exc h)
+
+/-- The lower bound of Theorem A for `exc`, with `C = 15 / 2`: for `√N ≤ n ≤ N / 2` and
+`r = N / n` we have `exc(N,n) ≥ r ^ (-(15 / 2) r)`. -/
+theorem exc_lower {N n : ℕ} (hn : 1 ≤ n) (hN : N ≤ n ^ 2) (hnN : 2 * n ≤ N) :
+    ((N : ℝ) / n) ^ (-(15 / 2) * ((N : ℝ) / n)) ≤ exc N n := by
+  obtain ⟨S, h, -, hc⟩ := order_lower hn hN hnN
+  exact le_trans hc (excess_le_exc h)
+
 /-! ### A Boolean function with a large coefficient -/
 
 /-- `-1` to the number of ones of `x` in `T`. -/
@@ -740,4 +778,7 @@ end Hypercube
 #print axioms Hypercube.construction
 #print axioms Hypercube.construction_lower
 #print axioms Hypercube.order_lower
+#print axioms Hypercube.excess_le_exc
+#print axioms Hypercube.exc_lower_explicit
+#print axioms Hypercube.exc_lower
 #print axioms Hypercube.coefficient_lower

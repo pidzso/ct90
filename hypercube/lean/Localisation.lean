@@ -1048,6 +1048,51 @@ theorem finrank_eigen (hN : 1 ≤ N) : 2 * Module.finrank ℝ (eigen N) = 2 ^ N 
     rw [← h1]; push_cast; ring
   exact_mod_cast h2
 
+/-- The eigenspace of the signed matrix for the eigenvalue `-√N`. -/
+noncomputable def eigenNeg (N : ℕ) : Submodule ℝ (Cube N → ℝ) :=
+  LinearMap.ker (Matrix.toLin' (signed (univ : Finset (Fin N))) + √(N : ℝ) • LinearMap.id)
+
+lemma mem_eigenNeg {v : Cube N → ℝ} :
+    v ∈ eigenNeg N ↔ (signed univ).mulVec v = -(√(N : ℝ) • v) := by
+  unfold eigenNeg
+  rw [LinearMap.mem_ker, LinearMap.add_apply, add_eq_zero_iff_eq_neg, Matrix.toLin'_apply]
+  rfl
+
+/-- The eigenvalue `-√N` has multiplicity `2 ^ (N - 1)` too. -/
+theorem finrank_eigen_neg (hN : 1 ≤ N) : 2 * Module.finrank ℝ (eigenNeg N) = 2 ^ N := by
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
+  set L := √(N : ℝ) with hLdef
+  have hL : 0 < L := Real.sqrt_pos.2 hN0
+  have hL2 : L * L = N := Real.mul_self_sqrt hN0.le
+  set A := Matrix.toLin' (signed (univ : Finset (Fin N))) with hA
+  have hAA : ∀ v, A (A v) = (N : ℝ) • v := by
+    intro v
+    rw [hA, Matrix.toLin'_apply, Matrix.toLin'_apply]
+    funext x
+    rw [signed_signed]; simp
+  set f : (Cube N → ℝ) →ₗ[ℝ] (Cube N → ℝ) := (1 / 2 : ℝ) • (LinearMap.id - (1 / L) • A) with hf
+  have hproj : LinearMap.IsProj (eigenNeg N) f := by
+    refine ⟨fun v => ?_, fun v hv => ?_⟩
+    · rw [mem_eigenNeg, ← Matrix.toLin'_apply, ← hA]
+      simp only [hf, LinearMap.smul_apply, LinearMap.sub_apply, LinearMap.id_apply, map_smul,
+        map_sub, hAA]
+      funext x
+      simp only [Pi.smul_apply, Pi.sub_apply, Pi.neg_apply, smul_eq_mul]
+      rw [show √(N : ℝ) = L from rfl, ← hL2]; field_simp; ring
+    · rw [mem_eigenNeg, ← Matrix.toLin'_apply, ← hA] at hv
+      simp only [hf, LinearMap.smul_apply, LinearMap.sub_apply, LinearMap.id_apply, hv]
+      funext x
+      simp only [Pi.smul_apply, Pi.sub_apply, Pi.neg_apply, smul_eq_mul]
+      field_simp; ring
+  have h1 := hproj.trace
+  rw [hf, map_smul, map_sub, map_smul, LinearMap.trace_id, hA, Matrix.trace_toLin'_eq,
+    trace_signed] at h1
+  simp only [Module.finrank_fintype_fun_eq_card, Fintype.card_fun, Fintype.card_bool,
+    Fintype.card_fin, smul_eq_mul, mul_zero, sub_zero] at h1
+  have h2 : (2 : ℝ) * Module.finrank ℝ (eigenNeg N) = 2 ^ N := by
+    rw [← h1]; push_cast; ring
+  exact_mod_cast h2
+
 /-- The functions that vanish outside `S`. -/
 def supp (S : Finset (Cube N)) : Submodule ℝ (Cube N → ℝ) where
   carrier := {v | ∀ z, z ∉ S → v z = 0}
@@ -1344,6 +1389,60 @@ theorem order_upper {S : Finset (Cube N)} {n : ℕ} (hS : MaxDeg S n) (hn : 1 �
     rw [h6] at h10
     nlinarith
 
+/-! ### The largest excess -/
+
+open Classical in
+/-- The largest number of vertices of a set of maximum degree at most `n` in the `N`-cube. -/
+noncomputable def maxSize (N n : ℕ) : ℕ :=
+  ((univ : Finset (Finset (Cube N))).filter fun S => MaxDeg S n).sup Finset.card
+
+/-- `exc(N,n)`: the largest excess of a set of maximum degree at most `n` in the `N`-cube. -/
+noncomputable def exc (N n : ℕ) : ℝ := (maxSize N n : ℝ) / 2 ^ N - 1 / 2
+
+open Classical in
+lemma card_le_maxSize {N n : ℕ} {S : Finset (Cube N)} (hS : MaxDeg S n) :
+    S.card ≤ maxSize N n := by
+  unfold maxSize
+  exact Finset.le_sup (f := Finset.card) (mem_filter.2 ⟨mem_univ S, hS⟩)
+
+open Classical in
+lemma exists_maxSize (N n : ℕ) : ∃ S : Finset (Cube N), MaxDeg S n ∧ S.card = maxSize N n := by
+  have hne : ((univ : Finset (Finset (Cube N))).filter fun S => MaxDeg S n).Nonempty :=
+    ⟨∅, mem_filter.2 ⟨mem_univ _, fun x hx => absurd hx (Finset.notMem_empty x)⟩⟩
+  obtain ⟨S, hS, h⟩ := Finset.exists_mem_eq_sup _ hne Finset.card
+  exact ⟨S, (mem_filter.1 hS).2, h.symm⟩
+
+/-- The excess of every set of maximum degree at most `n` is at most `exc N n`. -/
+theorem excess_le_exc {N n : ℕ} {S : Finset (Cube N)} (hS : MaxDeg S n) :
+    (S.card : ℝ) / 2 ^ N - 1 / 2 ≤ exc N n := by
+  unfold exc
+  have h : (S.card : ℝ) ≤ maxSize N n := by exact_mod_cast card_le_maxSize hS
+  have h2 : (0 : ℝ) < 2 ^ N := by positivity
+  linarith [div_le_div_of_nonneg_right h h2.le]
+
+/-- Some set of maximum degree at most `n` has excess `exc N n`. -/
+theorem exists_excess_eq_exc (N n : ℕ) :
+    ∃ S : Finset (Cube N), MaxDeg S n ∧ (S.card : ℝ) / 2 ^ N - 1 / 2 = exc N n := by
+  obtain ⟨S, hS, h⟩ := exists_maxSize N n
+  exact ⟨S, hS, by unfold exc; rw [h]⟩
+
+/-- Theorem A(a) for `exc`. -/
+theorem exc_upper_explicit {N n J : ℕ} (hn : 1 ≤ n) (hJ : J = N / (16 * n)) (hJ1 : 1 ≤ J) :
+    exc N n ≤ 4 * (1 / 2 + exc N n) * (48 * J : ℝ) ^ (-(J : ℝ) / 2) := by
+  obtain ⟨S, hS, h⟩ := exists_excess_eq_exc N n
+  have h1 := excess_upper_explicit hS hn hJ hJ1
+  have e : (1 / 2 + ((S.card : ℝ) / 2 ^ N - 1 / 2)) = (S.card : ℝ) / 2 ^ N := by ring
+  rw [← h, e]
+  exact h1
+
+/-- The upper bound of Theorem A for `exc`, with `c = 1 / 128`: for `r = N / n ≥ 2` we have
+`2 exc(N,n) ≤ r ^ (-r / 128)`. -/
+theorem exc_upper {N n : ℕ} (hn : 1 ≤ n) (hnN : 2 * n ≤ N) :
+    2 * exc N n ≤ ((N : ℝ) / n) ^ (-((N : ℝ) / n) / 128) := by
+  obtain ⟨S, hS, h⟩ := exists_excess_eq_exc N n
+  rw [← h]
+  exact order_upper hS hn hnN
+
 /-! ### Boolean functions -/
 
 /-- `-1` to the number of ones of `x` in `T`. -/
@@ -1533,7 +1632,13 @@ end Hypercube
 
 #print axioms Hypercube.localisation
 #print axioms Hypercube.finrank_eigen
+#print axioms Hypercube.finrank_eigen_neg
+#print axioms Hypercube.nrm_signed
 #print axioms Hypercube.excess_upper
+#print axioms Hypercube.excess_le_exc
+#print axioms Hypercube.exists_excess_eq_exc
+#print axioms Hypercube.exc_upper_explicit
+#print axioms Hypercube.exc_upper
 #print axioms Hypercube.excess_upper_explicit
 #print axioms Hypercube.order_upper
 #print axioms Hypercube.sensitivity_degree
