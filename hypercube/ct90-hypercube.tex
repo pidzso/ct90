@@ -1,0 +1,396 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\exc}{\operatorname{exc}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cross}{\operatorname{cr}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\EE}{\operatorname{\mathbb{E}}}
+
+\title{Low-degree sets slightly larger than half of the hypercube}
+\author{Bal\'azs Pej\'o\\[2pt] {\small CrySyS Lab, Budapest University of Technology and Economics, Budapest, Hungary}\\ {\small\texttt{pejo@crysys.hu}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Huang proved that every set of more than half of the vertices of the $N$-dimensional hypercube induces a vertex of degree at least $\sqrt N$. We study how much larger than half a set can be if its induced subgraph has maximum degree at most $n$. For $\sqrt N\le n\le N/2$ we show that the largest such set has $(1/2+\eps)2^N$ vertices with $\ln(1/\eps)$ of order $(N/n)\ln(N/n)$. For the upper bound on $\eps$ we bound, at every vertex of the set, the eigenvectors of Huang's signed adjacency matrix that are supported on the set. The lower bound uses unions of cosets of Hamming codes, after an example of Gopalan, Servedio, Tal and Wigderson. In the limit of large dimension, the least maximum degree of a set of density $1/2+\eps$, divided by the dimension, lies between $1/8-o(1)$ and $1+o(1)$ times $\ln\ln(1/\eps)/\ln(1/\eps)$ as $\eps\to0$. For Boolean functions we obtain the following. If $f$ has sensitivity at most $s$, then every Fourier coefficient $\widehat f(T)$ with $|T|\ge2s$ is at most $(|T|/s)^{-c|T|/s}$ in absolute value, where $c>0$ is an absolute constant. For $|T|\le s^2$ this is sharp up to the value of $c$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} hypercube, induced subgraph, maximum degree, signed adjacency matrix, sensitivity, Fourier coefficient.
+
+\noindent\textbf{MSC 2020:} 05C35 (primary); 05C50, 06E30, 94D10 (secondary).
+
+\section{Introduction}\label{sec:intro}
+
+The hypercube $Q^N$ is the graph on $\{0,1\}^N$ in which two points are adjacent if they differ in exactly one coordinate. The points with an even number of ones form a set of $2^{N-1}$ vertices without any edge. Huang \cite{Hu} proved that one more vertex changes the picture: in every set of $2^{N-1}+1$ vertices some vertex has at least $\sqrt N$ neighbours in the set. This settled the sensitivity conjecture of Nisan and Szegedy. The value $\sqrt N$ is best possible, by a construction of Chung, F\"uredi, Graham and Seymour \cite{CFGS}.
+
+What happens for larger sets? Let $g(N,k)$ be the least $t$ such that every $t$ vertices of $Q^N$ induce a subgraph with a vertex of degree at least $k$. So $g(N,k)=2^{N-1}+1$ for $1\le k\le\lceil\sqrt N\,\rceil$. Huang writes in \cite[Section~3]{Hu}: ``It would be interesting to determine $g(n,k)$ asymptotically for other values of $k$'' (where $n$ is our $N$). We determine the order of the logarithm of $g(N,k)/2^N-\frac12$ for $\sqrt N+1\le k\le N/2$. We do not determine the limit of $g(N,k)/2^N$ for $k$ proportional to $N$.
+
+Write the size of a vertex set $S$ as $|S|=(\tfrac12+\eps)2^N$. We call $\eps$ the \emph{excess} of $S$, and the maximum degree of the subgraph induced by $S$ the \emph{maximum degree} of $S$. Let $\exc(N,n)$ be the largest excess of a set of maximum degree at most $n$ in $Q^N$. Huang's theorem says that $\exc(N,n)=0$ for $n<\sqrt N$, and $g(N,k)=2^{N-1}+2^N\exc(N,k-1)+1$.
+
+\begin{mainthm}\label{thm:A}
+There are absolute constants $0<c<C$ such that
+\[
+\Bigl(\frac Nn\Bigr)^{-C\,N/n}\le\ \exc(N,n)\ \le\Bigl(\frac Nn\Bigr)^{-c\,N/n}\qquad\text{for all integers }N,n\text{ with }\sqrt N\le n\le N/2 .
+\]
+More precisely, let $N\ge n\ge1$ be integers.
+\begin{enumerate}
+\item[\textup{(a)}] If $J=\lfloor N/(16n)\rfloor\ge1$, then every set of maximum degree at most $n$ in $Q^N$ with excess $\eps$ satisfies $\eps\le4(\tfrac12+\eps)(48J)^{-J/2}$.
+\item[\textup{(b)}] If $n^2\ge N>n$ and $m=\lceil N/n\rceil$, then there is a set $S$ with excess at least $(8m)^{-m}$ such that $S$ and its complement both have maximum degree at most $n$. If $N=mn$ and $m\le n$ are powers of two with $m\ge2$, then there is such a set with excess $(2m)^{-m}$.
+\end{enumerate}
+\end{mainthm}
+
+In terms of $g$ this says that $g(N,k)=2^{N-1}+2^N\exp\bigl(-\Theta(\frac Nk\ln\frac Nk)\bigr)$ for $\sqrt N+1\le k\le N/2$. For example, let $N=n^2$ with $n$ a power of two. By Huang's theorem $2^{N-1}+1$ vertices force degree $\sqrt N$. Up to $2^{N-1}+(2n)^{-n}2^N$ vertices, which is $2^{15}+16$ for $N=16$, no higher degree is forced.
+
+The weaker bound $\exc(N,n)\le e^{-cN/n}$ follows from traces of powers of Huang's matrix. Proposition~\ref{prop:trace} gives it in the form $n>N/(2\ln(2/\eps))$, for every $N$ and every set of maximum degree at most $n$ and excess $\eps>0$.
+
+\paragraph{The limit function.} The problem at fixed density is studied in the PhD thesis of Metrebian \cite[Chapter~4]{Me}, in a chapter based on joint work with Souza. For $\tfrac12\le p<1$ let $D(p)$ be the limit, as $N\to\infty$, of $1/N$ times the least maximum degree of a set of at least $p2^N$ vertices of $Q^N$; the limit exists \cite[p.~74]{Me}. It is shown there that $D(p)\ge(2p-1)/p$ and, for $\tfrac12<p<\tfrac23$, $D(p)\ge\sqrt{(2p-1)/(2p)}$ and stronger bounds. That $D(p)\to0$ as $p\to\tfrac12$ from above follows from \cite{CFGS} and the blow-up argument of \cite[Lemma~4.3.2]{Me}. We find the rate.
+
+\begin{corollary}\label{cor:D}
+Let $\ell=\ln(1/\eps)$. As $\eps\to0$ from above,
+\[
+\Bigl(\frac18-o(1)\Bigr)\frac{\ln\ell}{\ell}\le D\bigl(\tfrac12+\eps\bigr)\le(1+o(1))\frac{\ln\ell}{\ell}.
+\]
+For every integer $m\ge2$ and every $p$ with $\tfrac12\le p<\tfrac12+(2m)^{-m}$ we have $D(p)\le1/m$.
+\end{corollary}
+
+\paragraph{Boolean functions.} The \emph{sensitivity} of $f\colon\{0,1\}^N\to\{1,-1\}$ at $x$ is the number of coordinates whose change alters $f(x)$. For $T\subseteq[N]=\{1,\dots,N\}$ let $\chi_T(x)=(-1)^{\sum_{i\in T}x_i}$. The \emph{Fourier coefficient} $\widehat f(T)$ is the average $\EE f\chi_T$ over all points of the cube. If $f$ has sensitivity at most $s$ everywhere, then $\widehat f(T)=0$ for $|T|>s^2$ by Huang's theorem \cite[Theorem~1.4]{Hu}. Gopalan, Servedio, Tal and Wigderson \cite[Theorem~1.2]{GSTW} bounded the whole tail: the sum of $\widehat f(T)^2$ over $|T|\ge t$ is at most $e^{-ct/s}$ for large $t/s$. For single coefficients we gain a logarithm.
+
+\begin{mainthm}\label{thm:B}
+Let $s\ge1$ be an integer, let $f\colon\{0,1\}^N\to\{1,-1\}$ have sensitivity at most $s$ at every point, and let $T\subseteq[N]$.
+\begin{enumerate}
+\item[\textup{(a)}] If $J=\lfloor|T|/(16s)\rfloor\ge1$, then $|\widehat f(T)|\le8(48J)^{-J/2}$. For $T=[N]$, the bound $\widehat f([N])\le8(48J)^{-J/2}$ needs sensitivity at most $s$ only at the points $x$ with $f(x)=\chi_{[N]}(x)$.
+\item[\textup{(b)}] There are absolute constants $0<c<C$ such that $|\widehat f(T)|\le(|T|/s)^{-c|T|/s}$ whenever $|T|\ge2s$, and such that for $2s\le|T|\le s^2$ some function of sensitivity at most $s$ has $|\widehat f(T)|\ge(|T|/s)^{-C|T|/s}$.
+\end{enumerate}
+\end{mainthm}
+
+\paragraph{Relation to earlier work.} To our knowledge the upper bounds in Theorems~\ref{thm:A} and~\ref{thm:B}, the lower bound on $D$, and with them the orders of magnitude are new. The idea of the construction is not ours. Gopalan et al.\ \cite[Section~7]{GSTW} use the disjunction of $m$ indicator functions of Hamming codes, composed with parities, to show that their tail bound is nearly tight. If $m+1$ is a power of two and $N/n=(m+1)/2$, then a restriction of their function has a top coefficient of absolute value at least $2(m+1)^{-m}$, which gives the order in Theorem~\ref{thm:A} for these special $N$ and $n$. In the older construction of \cite{CFGS} single points play the role of the codes. Huang also asked for the least maximum degree of a set with $t$ vertices more than a largest independent set; see \cite[Question~5.1]{ZH}. Hong, Wu and Xia \cite[Theorem~1.4]{HWX} show that for $Q^N$ it is still $D=\lceil\sqrt N\,\rceil$ if $1\le t\le2^{D-\lceil\log_2D\rceil-1}$. Their construction also combines a disjunction over blocks with the parity, and uses a Hamming code in one block. We add a form that works whenever $\sqrt N\le n<N$. If both $S$ and its complement have maximum degree at most $n$, a bound $e^{-cN/n}$ for the excess also follows from \cite[Theorem~1.2]{GSTW}; our upper bounds need low degree only in $S$.
+
+The trace identity \eqref{eq:identity} below is also in a recent preprint of Turturean \cite[Lemma~2.2]{Tu}, who uses it to bound the moments of the Fourier distribution by those of the sensitivity, as conjectured by Lovett, Tal and Zhang. Proposition~4.2 of the same preprint bounds the number of closed walks by the same count over pairings, without signs. The cases $j=1$ and $j=2$ of inequality \eqref{eq:trace} are Corollary~4.2.3 and Proposition~4.6.1 of \cite{Me}. Asensio, Filmus, Garc\'ia-Marco and Knauer \cite[Section~5]{AFGK} ask to close an exponential gap between the bounds for sets slightly larger than $1/m$ of the Hamming graph on $\{0,\dots,m-1\}^N$. Theorem~\ref{thm:A} answers the corresponding question for $m=2$; we do not know an answer for $m\ge3$.
+
+\paragraph{The idea of the proof.} Huang's matrix $A$ is the adjacency matrix of $Q^N$ with signs chosen so that $A^2=N I$. Its eigenspace for the eigenvalue $\sqrt N$ has dimension $2^{N-1}$. If $S$ has excess $\eps$, then the vectors of this eigenspace that vanish outside $S$ form a space of dimension at least $\eps2^N$. We show that every such vector $v$ is spread out: $v(x)^2$ is a very small multiple of $|v|^2$ at every $x\in S$. Then the space has small dimension, and $\eps$ is small.
+
+To bound $v(x)$ we solve the equation $Av=\sqrt N\,v$ in the ball of radius $J$ around $x$, with $J$ a small multiple of $N/n$. This expresses $v(x)$ through the values $v(y)$ at distance $J$. The coefficient of $v(y)$ is a sum over walks inside $S$ from $x$ to $y$, each weighted with its sign. Here the signs help. There are $J!$ shortest walks between two points at distance $J$ in the cube, because the $J$ changes can be made in any order. Without signs all of them could add up. With signs, the sum over the shortest walks that stay in $S$ is at most $J^{J/2}$, which is the square root of $J!$ up to a factor $e^{O(J)}$, because the part of $A$ that belongs to $J$ fixed directions squares to $J$ times the identity and so has norm $\sqrt J$. The saved factor of about $J^{J/2}$ is the source of the logarithm.
+
+\section{The signed matrix and its traces}\label{sec:trace}
+
+All matrices are indexed by $\{0,1\}^N$, and $e_x$ is the unit vector of the point $x$. We write $\|\cdot\|$ for the operator norm of a matrix and $|\cdot|$ for the Euclidean norm of a vector. A \emph{direction} is an index $i\in[N]$. For a direction $i$ let $A_i$ be the matrix with
+\[
+A_i(x,y)=(-1)^{x_1+\dots+x_{i-1}}\quad\text{if $x$ and $y$ differ exactly in coordinate $i$},\qquad A_i(x,y)=0\quad\text{otherwise}.
+\]
+Since $x$ and $y$ agree before coordinate $i$, the matrix $A_i$ is symmetric. For $Y\subseteq[N]$ let $A_Y=\sum_{i\in Y}A_i$, and let $A=A_{[N]}$.
+
+\begin{lemma}[Huang]\label{lem:signs}
+We have $A_i^2=I$, and $A_iA_j=-A_jA_i$ for $i\ne j$. Hence $A_Y^2=|Y|\,I$ and $\|A_Y\|=\sqrt{|Y|}$ for non-empty $Y$, and $A$ has the eigenvalues $\sqrt N$ and $-\sqrt N$, each with multiplicity $2^{N-1}$.
+\end{lemma}
+
+\begin{proof}
+The first claim is clear. Let $i<j$ and let $y$ arise from $x$ by changing the coordinates $i$ and $j$. Both $(A_iA_j)(x,y)$ and $(A_jA_i)(x,y)$ are products of two signs. The sign of the step in direction $i$ is the same in both, since coordinate $j$ comes after $i$. The sign of the step in direction $j$ differs, since coordinate $i$ has been changed before it in the first product and not in the second. So the two entries are opposite, and all other entries are zero. Expanding $A_Y^2$ gives $|Y|I$. For $Y=[N]$, all eigenvalues are $\pm\sqrt N$, and $\tr A=0$ gives equal multiplicities.
+\end{proof}
+
+A \emph{pairing} of $2j$ points on a line is a partition of the points into $j$ pairs. There are $(2j-1)!!=1\cdot3\cdots(2j-1)$ of them. Two pairs $\{a,b\}$ and $\{c,d\}$ \emph{cross} if $a<c<b<d$ or $c<a<d<b$, where $a<b$ and $c<d$. Let $\cross(\pi)$ be the number of crossing pairs of pairs in $\pi$.
+
+\begin{lemma}\label{lem:even}
+Exactly $\frac12\bigl((2j-1)!!+1\bigr)$ pairings $\pi$ of $2j$ points have $\cross(\pi)$ even.
+\end{lemma}
+
+\begin{proof}
+We show that $\sum_\pi(-1)^{\cross(\pi)}=1$. Let the points be $1,\dots,2j$. If $\pi$ is not the pairing $\{1,2\},\{3,4\},\dots$, let $i$ be the least index such that $\{2i-1,2i\}\notin\pi$, and let $\pi'$ arise from $\pi$ by exchanging the points $2i-1$ and $2i$. Then $\pi'\ne\pi$ and $\pi''=\pi$. No point lies between $2i-1$ and $2i$, so the exchange changes only the relation of the two pairs that contain these points: they cross in exactly one of $\pi$ and $\pi'$. So $\pi$ and $\pi'$ cancel in the sum. The pairing $\{1,2\},\{3,4\},\dots$ has no crossing and contributes $1$.
+\end{proof}
+
+For a vertex set $S$ let $A_S$ be the matrix that agrees with $A$ in the entries with both indices in $S$ and is zero elsewhere, and let $S^c$ be the complement of $S$.
+
+\begin{proposition}\label{prop:trace}
+Let $S$ be a non-empty set of excess $\eps$ and maximum degree at most $n$, where $n\ge1$, and let $p=\frac12+\eps$. For every $j\ge1$,
+\begin{equation}\label{eq:identity}
+2\eps\,2^NN^j=\tr A_S^{2j}-\tr A_{S^c}^{2j}
+\end{equation}
+and
+\begin{equation}\label{eq:trace}
+\frac{2p-1}{p}\le\frac{(2j-1)!!+1}{2}\Bigl(\frac nN\Bigr)^j .
+\end{equation}
+If $\eps>0$, then $n>N/(2\ln(2/\eps))$.
+\end{proposition}
+
+\begin{proof}
+\emph{The identity.} Let $G$ be the diagonal matrix with entry $1$ on $S$ and $-1$ on $S^c$. Put $B=\frac12(A+GAG)$ and $L=\frac12(A-GAG)$. Then $B=A_S+A_{S^c}$ is the part of $A$ on the edges inside $S$ or inside $S^c$, and $L$ is the part on the other edges. Since $A^2=(GAG)^2=N I$, we get $B^2+L^2=\frac12\bigl(A^2+(GAG)^2\bigr)=N I$. Moreover $GL=-LG$. For $i\ge1$ the cyclic property of the trace gives $\tr(GL^{2i})=-\tr(LGL^{2i-1})=-\tr(GL^{2i})$, so this trace is zero. Expanding $B^{2j}=(N I-L^2)^j$ we get $\tr(GB^{2j})=N^j\tr G=N^j(|S|-|S^c|)=2\eps2^NN^j$. The left side equals $\tr A_S^{2j}-\tr A_{S^c}^{2j}$.
+
+\emph{The inequality.} The trace of $A_{S^c}^{2j}$ is not negative, so it suffices to show that
+\begin{equation}\label{eq:walks}
+\tr A_S^{2j}\le|S|\,n^j\,\tfrac12\bigl((2j-1)!!+1\bigr);
+\end{equation}
+dividing by $|S|N^j=p2^NN^j$ gives \eqref{eq:trace}. The trace is the sum, over all closed walks of length $2j$ in $S$, of the products of the entries of $A$ along the walk. Let $x$ be the starting point of a closed walk and $i_1,\dots,i_{2j}$ the directions of its steps. The product is the entry of $A_{i_1}\cdots A_{i_{2j}}$ at $(x,x)$. The walk is closed, so every direction occurs an even number of times. Pair the first occurrence of each direction with the second, the third with the fourth, and so on. This gives a pairing $\pi$ of the $2j$ steps. We claim that
+\[
+A_{i_1}\cdots A_{i_{2j}}=(-1)^{\cross(\pi)}I .
+\]
+Let the first step be paired with step $b$. The direction $i_1$ does not occur strictly between them. By Lemma~\ref{lem:signs}, moving the factor $A_{i_b}$ to the second place gives the sign $(-1)^{b-2}$. The $b-2$ steps between the two consist of complete pairs and of one step from each pair that crosses $\{1,b\}$, so the sign is $-1$ to the number of these crossings. Now $A_{i_1}A_{i_1}=I$ can be deleted. The crossings among the other pairs do not change, and the claim follows by induction on $j$.
+
+Fix $x\in S$ and a pairing $\pi$. The walks in $S$ from $x$ with pairing $\pi$ are determined by the directions of the first steps of the $j$ pairs, and for each of these there are at most $n$ choices, the neighbours in $S$ of the point reached. So the walks with starting point $x$ and pairing $\pi$ contribute at most $n^j$ if $\cross(\pi)$ is even, and at most $0$ if it is odd. Lemma~\ref{lem:even} gives \eqref{eq:walks}.
+
+\emph{The last claim.} Let $\eps>0$, $z=N/(2n)$ and $j=\lfloor z\rfloor$. We show that $\eps<2e^{-z}$. For $j=0$ this holds since $\eps\le\frac12<2/e$. Let $j\ge1$. We have $(2j-1)!!=(2j)!/(2^jj!)\le\sqrt2\,(2j/e)^j$, because $m!\,e^mm^{-m-1/2}$ decreases in $m$, as is shown in the proof of Stirling's formula. Since $\frac12((2j-1)!!+1)\le(2j-1)!!$, $p\le1$ and $2jn\le N$, inequality \eqref{eq:trace} gives $2\eps\le\sqrt2\,(2jn/(eN))^j\le\sqrt2\,e^{-j}<\sqrt2\,e\cdot e^{-z}<4e^{-z}$.
+\end{proof}
+
+The identity \eqref{eq:identity} contains Huang's theorem. If $\eps>0$ and $S$ has maximum degree at most $n$, then $\|A_S\|\le n$, so $2\eps2^NN^j\le|S|n^{2j}$ for all $j$, and this fails for large $j$ if $n<\sqrt N$.
+
+\section{Localisation}\label{sec:loc}
+
+We bound the entries of an eigenvector supported on a set of small degree. We use twice the following estimate for the norm of a matrix $M$: if the entries have absolute value at most $1$, every column has at most $a$ non-zero entries and every row has at most $b$, then $\|M\|\le\sqrt{ab}$.
+
+\begin{lemma}\label{lem:loc}
+Let $S$ be a set of maximum degree at most $n$ in $Q^N$, where $n\ge1$. Let $0<\theta<1$ and let $J\ge1$ be an integer with
+\begin{equation}\label{eq:hyp}
+2\sqrt{Jn/N}\le\theta\qquad\text{and}\qquad\theta+\sqrt{J/N}<1 .
+\end{equation}
+Let $v$ be a vector that vanishes outside $S$ and satisfies $Av=\sqrt N\,v$. Then $v(x)^2\le\tau|v|^2$ for every $x\in S$, where
+\begin{equation}\label{eq:tau}
+\tau=\frac{1}{1-\theta-\sqrt{J/N}}\left(\frac{n\sqrt J}{N(1-\theta)\sqrt{1-\theta^2}}\right)^{J}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\lambda=\sqrt N$ and fix $x\in S$. The \emph{level} of a point is its distance from $x$. Let $W$ be the set of the points of $S$ of level less than $J$, and $R$ the set of the points of $S$ of level $J$. Let $H$ be the $W\times W$ block of $A$ and $K$ its $W\times R$ block. A neighbour in $S$ of a point of $W$ lies in $W\cup R$, so the equation $Av=\lambda v$ at the points of $W$ reads $\lambda v_W=Hv_W+Kv_R$.
+
+\emph{Solving the equation.} Every edge joins two consecutive levels. Consider the block of $H$ whose columns belong to level $i$ and whose rows belong to level $i+1$, where $i+1\le J-1$. A column has at most $n$ non-zero entries, since $S$ has maximum degree at most $n$. A row has at most $i+1$, since a point of level $i+1$ has $i+1$ neighbours of level $i$ in $Q^N$. So the norm of the block is at most $\sqrt{(i+1)n}\le\sqrt{(J-1)n}$. The blocks that raise the level have pairwise disjoint sets of rows and of columns, so their sum has the same bound, and so has its transpose. Hence $\|H\|\le2\sqrt{(J-1)n}<\theta\lambda$. Therefore $v_W=(\lambda I-H)^{-1}Kv_R$, and expanding the inverse as a geometric series gives
+\begin{equation}\label{eq:z}
+v(x)=\sum_{y\in R}z(y)v(y),\qquad z(y)=\sum_{l\ge0}\lambda^{-l-1}(H^lK)(x,y).
+\end{equation}
+The entry $(H^lK)(x,y)$ is the signed number of the walks of length $l+1$ in $S$ from $x$ to $y$ that stay at levels less than $J$ before the last step. By the Cauchy--Schwarz inequality,
+\begin{equation}\label{eq:CS}
+v(x)^2\le\Bigl(\sum_{y\in R}z(y)^2\Bigr)|v|^2\le\Bigl(\sum_{y\in R}|z(y)|\Bigr)\Bigl(\max_{y\in R}|z(y)|\Bigr)|v|^2 .
+\end{equation}
+If $R$ is empty, then $v(x)=0$. We bound the two factors.
+
+\emph{The sum.} We show that
+\begin{equation}\label{eq:l1}
+\sum_{y\in R}|z(y)|\le\Bigl(\frac n\lambda\Bigr)^J(1-\theta^2)^{-J/2}.
+\end{equation}
+Give a walk of length $k$ the weight $\lambda^{-k}$. The sum is at most the total weight of all walks described above, to all $y\in R$. For $0\le i<J$ and a point $u\in S$ of level $i$ consider the walks in $S$ from $u$ that reach level $i+1$ with their last step and not before. Let $w_i$ be the largest total weight of these walks over all such $u$. (Count only walks of length at most some bound, so that all sums are finite, and let the bound tend to infinity at the end.) If we cut a walk from $x$ to $R$ at its first visits to the levels $1,\dots,J-1$, we see that the left side of \eqref{eq:l1} is at most $w_0w_1\cdots w_{J-1}$. A walk counted in $w_i$ either is one of at most $n$ steps up, or it begins with one of at most $i$ steps down, continues with a walk counted in $w_{i-1}$ back to level $i$, and ends with a walk counted in $w_i$. So $w_0\le n/\lambda$, and $w_i\le n/\lambda+(i/\lambda)w_{i-1}w_i$ for $i\ge1$. Let $\sigma=\sqrt{1-\theta^2}$. We claim that $w_i\le\frac{2}{1+\sigma}\cdot\frac n\lambda$. This holds for $i=0$. If it holds for $i-1$, then $(i/\lambda)w_{i-1}\le\frac{2}{1+\sigma}\cdot\frac{ni}{N}\le\frac{1-\sigma}2$, because $ni/N\le\theta^2/4=(1-\sigma^2)/4$ by \eqref{eq:hyp}, and so $w_i\le\frac n\lambda\big/\bigl(1-\frac{1-\sigma}2\bigr)=\frac2{1+\sigma}\cdot\frac n\lambda$. Since $2/(1+\sigma)\le1/\sigma$, this proves \eqref{eq:l1}.
+
+\emph{The maximum.} We show that for every $y\in R$
+\begin{equation}\label{eq:linf}
+|z(y)|\le\frac{1}{1-\theta-\sqrt J/\lambda}\Bigl(\frac{\sqrt J}{\lambda(1-\theta)}\Bigr)^J .
+\end{equation}
+Fix $y\in R$ and let $Y$ be the set of the $J$ directions in which $x$ and $y$ differ. Let $P$ be the diagonal matrix that is $1$ on $W$ and $0$ elsewhere. We regard $H$ as the matrix $PAP$. Let $H_Y=PA_YP$ and $H'=H-H_Y$, so $H'$ consists of the entries of $H$ in directions outside $Y$. A step from $y$ to a point of $W$ lowers the level, so its direction is in $Y$. Hence $PAe_y=PA_Ye_y$ and
+\[
+z(y)=\sum_{l\ge0}\lambda^{-l-1}\,\langle e_x,(H_Y+H')^lPA_Y\,e_y\rangle .
+\]
+By Lemma~\ref{lem:signs} the norms of $PA_Y$ and $H_Y$ are at most $\sqrt J$. This is the only place in the proof where the signs are used. The bound for $\|H\|$ counts non-zero entries only, so it holds for $H'$ too, and $\|H'\|<\theta\lambda$. Since $\sqrt J+\theta\lambda<\lambda$ by \eqref{eq:hyp}, the series still converges absolutely when we expand the powers into words in $H_Y$ and $H'$. Let $t\ge1$ be the number of the factors $H_Y$ and $PA_Y$ of a word. If $t<J$, the word contributes $0$, since a walk from $y$ to $x$ uses every direction of $Y$. The words with a given $t$ contribute together
+\[
+\bigl\langle e_x,\bigl((\lambda I-H')^{-1}H_Y\bigr)^{t-1}(\lambda I-H')^{-1}PA_Y\,e_y\bigr\rangle,
+\]
+which is at most $\rho^t$ in absolute value, where $\rho=\sqrt J/(\lambda(1-\theta))$. By \eqref{eq:hyp} we have $\rho<1$. So $|z(y)|\le\sum_{t\ge J}\rho^t=\rho^J/(1-\rho)$. This is at most the right side of \eqref{eq:linf}, since $1-\theta-\sqrt J/\lambda=(1-\theta)(1-\rho)$.
+
+The product of the right sides of \eqref{eq:l1} and \eqref{eq:linf} is $\tau$, since $\lambda^2=N$. Now \eqref{eq:CS} proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{thm:upper}
+Let $S$ be a set of maximum degree at most $n$ in $Q^N$ with excess $\eps$, where $n\ge1$. If $0<\theta<1$ and the integer $J\ge1$ satisfy \eqref{eq:hyp}, then $\eps\le(\frac12+\eps)\tau$ with $\tau$ from \eqref{eq:tau}.
+\end{theorem}
+
+\begin{proof}
+Let $V$ be the space of the vectors $v$ with $Av=\sqrt N\,v$ that vanish outside $S$. By Lemma~\ref{lem:signs} it is the intersection of a space of dimension $2^{N-1}$ and a space of dimension $|S|$ in a space of dimension $2^N$, so $\dim V\ge|S|-2^{N-1}=\eps2^N$. Let $\Pi$ be the orthogonal projection onto $V$. For $x\notin S$ we have $\Pi(x,x)=0$. For $x\in S$ let $v=\Pi e_x$. Then $\Pi(x,x)=v(x)=|v|^2$. Lemma~\ref{lem:loc} gives $v(x)^2\le\tau v(x)$, so $\Pi(x,x)\le\tau$. Hence
+\[
+\eps2^N\le\dim V=\tr\Pi\le|S|\tau=\bigl(\tfrac12+\eps\bigr)2^N\tau .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}\textup{(a)}]
+Take $\theta=\frac12$ and $J=\lfloor N/(16n)\rfloor$ in Theorem~\ref{thm:upper}. Then $Jn/N\le1/16$ and $J/N\le1/16$, so $2\sqrt{Jn/N}\le\frac12$ and $\theta+\sqrt{J/N}\le\frac34$. The first factor of $\tau$ is at most $4$. Since $n\sqrt J/N\le1/(16\sqrt J)$ and $(1-\theta)\sqrt{1-\theta^2}=\sqrt3/4$, the bracket in \eqref{eq:tau} is at most $1/(4\sqrt{3J})=(48J)^{-1/2}$.
+\end{proof}
+
+\section{Construction}\label{sec:constr}
+
+Let $\chi=\chi_{[N]}$, so $\chi(x)$ is $1$ if $x$ has an even number of ones and $-1$ otherwise. The next proposition contains Theorem~\ref{thm:A}(b): since $n\ge m$ and $N/m\le n$, we have $\lfloor n/m\rfloor\ge n/(2m)$ and $\lceil N/m\rceil\le n$, so the first bound below is at least $(8m)^{-m}$.
+
+\begin{proposition}\label{prop:constr}
+Let $n^2\ge N>n\ge1$ and $m=\lceil N/n\rceil$. There is a set $S\subseteq\{0,1\}^N$ such that $S$ and $S^c$ have maximum degree at most $n$ and the excess of $S$ is at least $\bigl(\lfloor n/m\rfloor/(4\lceil N/m\rceil)\bigr)^m$. If $N=mn$ and $m\le n$ are both powers of two, then the excess of $S$ is $(2m)^{-m}$.
+\end{proposition}
+
+\begin{proof}
+From $n^2\ge N>n$ we get $2\le m\le n$. Split the $N$ coordinates into $m$ blocks of sizes $K_1,\dots,K_m\in\{\lfloor N/m\rfloor,\lceil N/m\rceil\}$, so $K_j\le n$. Let $b=\lfloor n/m\rfloor$. Then $1\le b\le\lfloor N/m\rfloor\le K_j$.
+
+\begin{figure}[t]
+\begin{minipage}{0.34\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+\foreach \i in {0,...,3} {
+  \draw[gray!60] (\i,-0.45)--(\i,3.45);
+  \draw[gray!60] (-0.45,\i)--(3.45,\i);
+}
+\draw[line width=1.4pt] (0,1)--(1,1)--(1,0);
+\draw[line width=1.4pt] (1,0)--(1,-0.45) (1,3)--(1,3.45);
+\draw[line width=1.4pt] (1,3)--(0,3);
+\draw[line width=1.4pt] (0,3)--(-0.45,3) (3,3)--(3.45,3);
+\draw[line width=1.4pt] (3,3)--(3,3.45) (3,0)--(3,-0.45);
+\draw[line width=1.4pt] (3,0)--(3,1)--(3.45,1) (0,1)--(-0.45,1);
+\foreach \i/\j in {0/0,0/2,1/2,2/0,2/1,2/3,3/2} \draw[fill=white] (\i,\j) circle (2.6pt);
+\foreach \i/\j in {0/1,0/3,1/0,1/1,1/3,2/2,3/0,3/1,3/3} \fill (\i,\j) circle (3pt);
+\foreach \i/\l in {0/00,1/01,2/11,3/10} {
+  \node[below] at (\i,-0.5) {\small $\l$};
+  \node[left] at (-0.5,\i) {\small $\l$};
+}
+\node at (1.5,-1.25) {\small first block $x_1x_2$};
+\node[rotate=90] at (-1.45,1.5) {\small second block $x_3x_4$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.63\textwidth}
+\caption{The construction of Proposition~\ref{prop:constr} for $N=4$ and $n=m=2$, with $P_1=P_2=\{00\}$. The $16$ vertices of $Q^4$ form a $4\times4$ grid whose opposite sides are glued: the edges that leave the picture on one side return on the opposite side. The nine black vertices form the larger class, of excess $4^{-2}=1/16$. They induce a cycle of length eight (thick) and an isolated vertex. The seven white vertices also induce maximum degree two.}\label{fig:q4}
+\end{minipage}
+\end{figure}
+
+\emph{The pieces.} Consider block $j$ and let $2^{a}$ be the least power of two with $2^{a}\ge K_j$, where $a=a_j$. Then $a+1\le K_j\le2^a$, because $K_j>2^{a-1}\ge a$ if $a\ge1$. So we can choose distinct vectors $h_1,\dots,h_{K_j}\in\FF_2^{a}$ among which are $0$ and the $a$ unit vectors. Choose also a set $\Gamma\subseteq\FF_2^{a}$ with $|\Gamma|=b$. Let $P_j$ be the set of the points $u\in\{0,1\}^{K_j}$ with an even number of ones and with $\sum_iu_ih_i\in\Gamma$. So $P_j$ is a union of $b$ cosets of a linear code. For $K_j=2^a$ this code is the extended Hamming code.
+
+The linear map $u\mapsto(\sum_iu_i,\sum_iu_ih_i)$ from $\FF_2^{K_j}$ to $\FF_2^{a+1}$ is onto, since the vectors $(1,h_i)$ span $\FF_2^{a+1}$. So the density of $P_j$ in $\{0,1\}^{K_j}$ is
+\begin{equation}\label{eq:dens}
+d_j=\frac{b}{2^{a_j+1}}\ge\frac{b}{4K_j},
+\end{equation}
+because $2^{a_j}<2K_j$.
+
+All points of $P_j$ are even, so a point of $P_j$ has all its $K_j$ neighbours outside $P_j$. A point outside $P_j$ has at most $b$ neighbours in $P_j$: the vectors $\sum_iu_ih_i$ of its neighbours are pairwise different, and $b$ of them at most lie in $\Gamma$.
+
+\emph{The set.} Write a point as $x=(x^1,\dots,x^m)$ according to the blocks. Let $F(x)=1$ if $x^j\notin P_j$ for all $j$, and $F(x)=0$ otherwise. Consider the two classes of points, those with $\chi(x)(-1)^{F(x)}=1$ and those with $\chi(x)(-1)^{F(x)}=-1$. The sign $\chi$ changes along every edge. So two adjacent points lie in the same class if and only if $F$ takes different values on them. Let $F(x)=1$. A step from $x$ to a point with $F=0$ enters some $P_j$, and for each of the $m$ blocks there are at most $b$ such steps. So $x$ has at most $mb\le n$ neighbours in its class. Let $F(x)=0$. If a step from $x$ leads to a point with $F=1$, then exactly one block $j$ has $x^j\in P_j$, and the step is in this block. So $x$ has at most $K_j\le n$ neighbours in its class.
+
+\emph{The excess.} Both $\chi$ and $F$ are products of functions of the single blocks. The factor of $\chi$ for block $j$ has average $0$ over $\{0,1\}^{K_j}$ and equals $1$ on $P_j$, so its product with the indicator function of the complement of $P_j$ has average $-d_j$. Hence
+\[
+\EE\chi(-1)^F=\EE\chi-2\,\EE\chi F=-2\prod_{j=1}^m(-d_j),
+\]
+which has absolute value $2\prod_jd_j$. The larger of the two classes has excess $\prod_jd_j$, and \eqref{eq:dens} gives the first bound.
+
+If $N=mn$ and $m\le n$ are powers of two, then $K_j=n=2^{a_j}$ and $b=n/m$, so $d_j=1/(2m)$.
+\end{proof}
+
+\section{The order of the excess}\label{sec:order}
+
+\begin{lemma}\label{lem:order}
+Let $n\ge1$ and $r=N/n\ge2$. Then $2\exc(N,n)\le r^{-r/128}$.
+\end{lemma}
+
+\begin{proof}
+Let $\eps=\exc(N,n)$. If $r\le128$, then \eqref{eq:trace} with $j=1$ and $p\le1$ gives $2\eps\le1/r\le r^{-r/128}$. Let $r>128$ and $J=\lfloor r/16\rfloor$. Then $J\ge r/32$ and $48J\ge r$, and Theorem~\ref{thm:A}(a) with $\frac12+\eps\le1$ gives $2\eps\le8r^{-r/64}\le r^{-r/128}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Parts (a) and (b) are proved in Sections~\ref{sec:loc} and~\ref{sec:constr}. Let $\sqrt N\le n\le N/2$ and $r=N/n\ge2$. The upper bound holds with $c=1/128$ by Lemma~\ref{lem:order}. For the lower bound, $m=\lceil r\rceil\le r+1\le3r/2$. Part (b) gives $\exc(N,n)\ge(8m)^{-m}\ge(12r)^{-3r/2}$, and $12\le r^4$. So the lower bound holds with $C=15/2$.
+\end{proof}
+
+The statement on $g(N,k)$ after Theorem~\ref{thm:A} follows with $n=k-1$. We have $\exc(N,n)>0$, so $g(N,k)-2^{N-1}=2^N\exc(N,n)+1$ lies between $2^N\exc(N,n)$ and $2^{N}\cdot2\exc(N,n)$, hence between $2^Nr^{-15r/2}$ and $2^Nr^{-r/128}$ with $r=N/(k-1)$. For $q=N/k\ge2$ we have $q\le r\le2q\le q^2$, so $r\ln r$ and $q\ln q$ have the same order.
+
+\begin{proof}[Proof of Corollary~\ref{cor:D}]
+\emph{Upper bound.} Let $m\ge2$ and $p<\frac12+(2m)^{-m}$. Take $K=2^a\ge m$ and apply Proposition~\ref{prop:constr} with $n=K$ and $N=mK$. All blocks have size $K$, and by \eqref{eq:dens} the excess is $\bigl(\lfloor K/m\rfloor/(2K)\bigr)^m$, which tends to $(2m)^{-m}$ as $a\to\infty$. The maximum degree is at most $K=N/m$. So for all large $a$ the set has at least $p2^N$ vertices, and $D(p)\le1/m$. For small $\eps$ let $m$ be the largest integer with $(2m)^{-m}>\eps$. Then $\ell=(1+o(1))\,m\ln m$, so $m=(1+o(1))\,\ell/\ln\ell$, and $D(\frac12+\eps)\le1/m$.
+
+\emph{Lower bound.} Let $D=D(\frac12+\eps)$ with $\eps>0$, let $0<\theta<1$, and let $J\ge1$ be an integer with $4JD<\theta^2$. Let $q>D$ with $4Jq\le\theta^2$. For all large $N$ there is a set of at least $(\frac12+\eps)2^N$ vertices of maximum degree at most $n=\lfloor qN\rfloor$, and \eqref{eq:hyp} holds, because $2\sqrt{Jn/N}\le2\sqrt{Jq}\le\theta$. The excess of the set is at least $\eps$ and at most $\frac12$. So Theorem~\ref{thm:upper} gives, for $N\to\infty$ and then $q\to D$,
+\[
+\eps\le\frac1{1-\theta}\Bigl(\frac{D\sqrt J}{(1-\theta)\sqrt{1-\theta^2}}\Bigr)^J .
+\]
+Since $\eps>0$, we get $D>0$. By the upper bound, $D\to0$ as $\eps\to0$. Fix $\theta$ and let $J$ be the largest integer with $4JD<\theta^2$. Then $J\to\infty$ and $D\sqrt J<\theta^2/(4\sqrt J)$, so
+\[
+\ell\ge\Bigl(\frac12-o(1)\Bigr)J\ln J=\Bigl(\frac{\theta^2}8-o(1)\Bigr)\frac1D\ln\frac1D .
+\]
+Hence $D\ge\bigl(\frac{\theta^2}8-o(1)\bigr)\ln\ell/\ell$. Since $\theta<1$ was arbitrary, the lower bound follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Let first $T=[N]$ and $\chi=\chi_{[N]}$, and let $f$ have sensitivity at most $s$ at every point of $S=\{x:f(x)=\chi(x)\}$. Let $\eps$ be the excess of $S$. Then $\widehat f([N])=\EE f\chi=2(\frac12+\eps)-1=2\eps$. Let $x\in S$ and let $y$ be a neighbour of $x$. Since $\chi(y)=-\chi(x)$, we have $y\in S$ if and only if $f(y)\ne f(x)$. So the degree of $x$ in $S$ is the sensitivity of $f$ at $x$, and $S$ has maximum degree at most $s$. Theorem~\ref{thm:A}(a) and Lemma~\ref{lem:order} give
+\begin{equation}\label{eq:top}
+\widehat f([N])\le8(48J)^{-J/2}\ \text{ if }J=\lfloor N/(16s)\rfloor\ge1,\qquad\widehat f([N])\le(N/s)^{-N/(128s)}\ \text{ if }N\ge2s .
+\end{equation}
+
+Let now $f$ have sensitivity at most $s$ everywhere, and let $T$ be non-empty. For $w\in\{0,1\}^{[N]\setminus T}$ let $f_w$ be the function on $\{0,1\}^T$ that arises from $f$ by fixing the coordinates outside $T$ to $w$. Then $\widehat f(T)$ is the average of $\widehat{f_w}(T)$ over all $w$. The functions $f_w$ and $-f_w$ have sensitivity at most $s$, so \eqref{eq:top}, applied to both on $\{0,1\}^T$, bounds $|\widehat{f_w}(T)|$. This proves (a) and the first half of (b), with $c=1/128$.
+
+For the second half let $t=|T|$ and $2s\le t\le s^2$. Theorem~\ref{thm:A}(b) with $N=t$ and $n=s$ gives a set $S\subseteq\{0,1\}^T$ of excess at least $(8m)^{-m}$, $m=\lceil t/s\rceil$, such that $S$ and $S^c$ have maximum degree at most $s$. Let $f$ be $\chi_T$ on $S$ and $-\chi_T$ on $S^c$, extended to $\{0,1\}^N$ so that it does not depend on the coordinates outside $T$. As above, the sensitivity of $f$ at a point is the degree of the point in its class, so it is at most $s$. Moreover $\widehat f(T)\ge2(8m)^{-m}$, and this is at least $(t/s)^{-15t/(2s)}$ as in the proof of Theorem~\ref{thm:A}.
+\end{proof}
+
+\section{Sets of low degree in the grid}\label{sec:grid}
+
+The order of the excess carries over to the infinite grid $\ZZ^k$, in which two points are adjacent if their Euclidean distance is $1$. Following Elkies \cite[Section~5]{El}, let $\Delta_k(n)$ be the largest upper density of a set $S\subseteq\ZZ^k$ in which every point has at most $n$ neighbours in $S$. The points with even coordinate sum show that $\Delta_k(n)\ge\frac12$. Matamala, Prisner and Rapaport \cite{MPR} studied the same densities.
+
+\begin{proposition}\label{prop:grid}
+There are absolute constants $0<c<C$ such that $r^{-Cr}\le\Delta_k(n)-\tfrac12\le r^{-cr}$ for $\sqrt{2k}\le n\le k$ and $r=2k/n$.
+\end{proposition}
+
+\begin{proof}
+\emph{Lower bound.} The cube $Q^{2k}$ is the product of $k$ cycles of length four. Reduction modulo $4$ maps $\ZZ^k$ onto this product and the $2k$ neighbours of a point one to one onto the neighbours of its image. So the preimage of a set of excess $\eps$ and maximum degree at most $n$ in $Q^{2k}$ has density $\frac12+\eps$ and maximum degree at most $n$. Theorem~\ref{thm:A} with $N=2k$ gives the bound.
+
+\emph{Upper bound.} For $r=2$ the bound $\Delta_k(n)-\frac12\le\frac12$ suffices. Let $r>2$ and $\delta<\Delta_k(n)$, and let $S\subseteq\ZZ^k$ be a set of maximum degree at most $n$ and upper density greater than $\delta$. We move $S$ into a cube, as in \cite[Theorem~4.5.4]{Me}. Let $N=kM$, split $[N]$ into $k$ parts of size $M$, and let $u(x)\in\ZZ^k$ be the vector whose $i$-th entry is the number of ones of $x$ in the $i$-th part. Let $\Omega$ be the set of all $x\in\{0,1\}^N$ with $|u(x)_i-M/2|\le M^{2/3}$ for all $i$. By Chebyshev's inequality $|\Omega|=(1-o(1))2^N$ as $M\to\infty$. For $a\in\ZZ^k$ let $S_a=\{x\in\Omega:u(x)+a\in S\}$. For $x\in\Omega$, each of the $2k$ neighbours of $u(x)$ is $u(y)$ for at most $M/2+M^{2/3}$ neighbours $y$ of $x$. So $S_a$ has maximum degree at most $n'=\lfloor n(M/2+M^{2/3})\rfloor$, and $N/n'\to r$. For fixed $M$, the average of $|S_a|$ over all $a\in\{-R,\dots,R\}^k$ is $|\Omega|$ times the density of $S$ in this box, up to an error that tends to $0$ as $R\to\infty$. So some $S_a$ has more than $\delta|\Omega|$ elements, and $\exc(N,n')\ge\delta-\frac12-o(1)$. In the limit $M\to\infty$ Lemma~\ref{lem:order} gives $2(\delta-\frac12)\le r^{-r/128}$. Let $\delta\to\Delta_k(n)$.
+\end{proof}
+
+For $\sqrt{2k}\le n<k$ this contradicts Conjecture~B of \cite{El}, that $\Delta_k(n)=\frac12$ for all $n<k$. That the conjecture fails already follows from earlier work: for $\sqrt k\le n<k$ from \cite[Corollary~5.3]{HWX}, applied to long paths, after the points in the boundary layers of the box are removed from the set, so that translates of the box can be placed side by side, and for $(3k-1)/4<n<k$ from the bound $\Delta_k(n)\ge\frac23\cdot\frac{n+1}{k+1}$ of \cite[Theorem~12]{MPR}. For small $k$, the value $\Delta_3(2)=14/27$ and bounds for $\Delta_4(2)$ are proved in the companion paper~\cite{PejD}.
+
+\section{Computations and formalization}\label{sec:comp}
+
+\paragraph{Verification.} All theorems are proved by hand, and no proof depends on a computation. The supplementary programs test exact statements on small cubes, in integer or rational arithmetic. Two programs that share no code test \eqref{eq:identity}, \eqref{eq:trace} and \eqref{eq:walks} on random sets. Both also build the sets of Proposition~\ref{prop:constr} and check the size and the maximum degree of both classes. One of them does this for all $86$ pairs $(N,n)$ with $n^2\ge N>n$ and $N\le16$. It also tests the bounds \eqref{eq:l1} and \eqref{eq:linf} on random sets with rational numbers in place of $\lambda$. A third program checks Figure~\ref{fig:q4} and, for $j\le6$, Lemma~\ref{lem:even}. The control runs fail as they must: without the signs, the identity \eqref{eq:identity} fails, and \eqref{eq:linf} fails on the cube $Q^J$ for $J=3$, $4$ and $5$ when $\lambda$ is large. Theorem~\ref{thm:A}(a) itself is out of reach for such tests. It says something only for $J\ge2$, and together with $n\ge\sqrt N$ this needs $N\ge1024$.
+
+\paragraph{Formalization.} The supplementary material contains Lean~4 proofs, with Mathlib, of the following statements for all dimensions: Lemma~\ref{lem:signs} (\texttt{signed\_\allowbreak sq}, \texttt{finrank\_\allowbreak eigen}); Proposition~\ref{prop:trace} for every $j$ (\texttt{trace\_\allowbreak identity}, \texttt{trace\_\allowbreak bound\_\allowbreak density}, \texttt{degree\_\allowbreak gt}); Lemma~\ref{lem:loc} and Theorem~\ref{thm:upper} (\texttt{localisation}, \texttt{excess\_\allowbreak upper}); Proposition~\ref{prop:constr} (\texttt{construction}, \texttt{construction\_\allowbreak exact}); Theorem~\ref{thm:A}, stated for sets instead of $\exc(N,n)$ (\texttt{excess\_\allowbreak upper\_\allowbreak explicit}, \texttt{construction\_\allowbreak lower}, \texttt{order\_\allowbreak upper}, \texttt{order\_\allowbreak lower}); and Theorem~\ref{thm:B} (\texttt{coefficient\_\allowbreak bound}, \texttt{top\_\allowbreak coefficient}, \texttt{coefficient\_\allowbreak order}, \texttt{coefficient\_\allowbreak lower}). The constants are those of our proofs, $c=1/128$ and $C=15/2$. Some steps differ from the text. The bound \eqref{eq:walks} is proved by a recursion along the walk and not with Lemma~\ref{lem:even}, and the sums over walks in the proof of Lemma~\ref{lem:loc} are replaced by a recursion over the distance from $x$. Lemma~\ref{lem:even}, Corollary~\ref{cor:D}, Proposition~\ref{prop:grid} and the statements on $g(N,k)$ are not formalized.
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}
+Let $s\ge1$ be an integer and let $f$ have sensitivity at most $s$ everywhere. Is $\sum_{|T|\ge t}\widehat f(T)^2\le(t/s)^{-ct/s}$ for an absolute constant $c>0$ and all $t\ge2s$?
+\end{question}
+
+Theorem~\ref{thm:B} bounds every single term in this way. For $2s\le t\le s^2$ such a bound would be best possible up to the value of $c$, by Theorem~\ref{thm:B}(b); see also the example in \cite[Section~7]{GSTW}.
+
+\begin{question}
+Let $\ell=\ln(1/\eps)$. Does $D(\frac12+\eps)\,\ell/\ln\ell$ have a limit as $\eps\to0$, and where in $[\frac18,1]$ is it?
+\end{question}
+
+For $k=\alpha N$ with fixed $\alpha\in(0,1)$, Huang's question asks for the density $g(N,k)/2^N$. For $\alpha\le\frac12$ Theorem~\ref{thm:A} gives only bounds that do not meet; see \cite[Chapter~4]{Me} for bounds and questions in terms of $D$.
+
+\section*{Acknowledgements}
+Bal\'azs Pej\'o was supported by the J\'anos Bolyai Research Scholarship of the Hungarian Academy of Sciences (BO/00148/26).
+
+\section*{Declaration of generative AI use}
+Bal\'azs Pej\'o, working with Claude Opus, found the results of this paper. Claude Opus wrote the arguments, the programs and the text, and Claude Fable and Claude Mythos checked them. The author takes full responsibility for the content of the published article.
+
+\section*{Data availability statement}
+The supplementary material, in the folder \texttt{hypercube} of \url{https://github.com/pidzso/ct90}, contains the programs that test Lemma~\ref{lem:even}, Figure~\ref{fig:q4}, Proposition~\ref{prop:trace}, the two walk bounds in the proof of Lemma~\ref{lem:loc} and Proposition~\ref{prop:constr} on small cubes, the controls that must fail, and the Lean~4 formalization described in Section~\ref{sec:comp}. For Proposition~\ref{prop:constr} the programs build each set and count its vertices and degrees directly.
+
+{\small\begin{thebibliography}{99}
+
+\bibitem{AFGK} S. Asensio, Y. Filmus, I. Garc\'ia-Marco, K. Knauer, Sensitivity and Hamming graphs, \emph{J. Graph Theory} 112 (2026), no.~3, 296--305. Section and statement numbers refer to arXiv:2505.08951v2.
+
+\bibitem{CFGS} F. R. K. Chung, Z. F\"uredi, R. L. Graham, P. Seymour, On induced subgraphs of the cube, \emph{J. Combin. Theory Ser. A} 49 (1988), no.~1, 180--187.
+
+\bibitem{El} N. D. Elkies, The still-Life density problem and its generalizations, arXiv:math/9905194 (1999).
+
+\bibitem{GSTW} P. Gopalan, R. Servedio, A. Tal, A. Wigderson, Degree and sensitivity: tails of two distributions, arXiv:1604.07432 (2016). A conference version by Gopalan, Servedio and Wigderson, with a weaker bound, is in: \emph{31st Conference on Computational Complexity (CCC 2016)}, LIPIcs 50, 13:1--13:23.
+
+\bibitem{HWX} Z.-M. Hong, Z.-Y. Wu, Z.-J. Xia, Graph sensitivity of Cartesian products with matched bridges, preprint, arXiv:2610.09483 (2026).
+
+\bibitem{Hu} H. Huang, Induced subgraphs of hypercubes and a proof of the sensitivity conjecture, \emph{Ann. of Math. (2)} 190 (2019), no.~3, 949--955. Section and statement numbers refer to arXiv:1907.00847.
+
+\bibitem{MPR} M. Matamala, E. Prisner, I. Rapaport, $k$-pseudosnakes in large grids, in: \emph{LATIN 2002: Theoretical Informatics}, Lecture Notes in Comput. Sci. 2286, Springer, 2002, 224--235. Numbering as in the authors' version of September 2001, \url{https://www.dim.uchile.cl/~rapaport/snake.pdf}.
+
+\bibitem{Me} R. H. K. B. Metrebian, \emph{Results in Ramsey theory and extremal graph theory}, PhD thesis, University of Cambridge, 2023, doi:10.17863/CAM.106774.
+
+\bibitem{PejD} B. Pej\'o, The density of sets of maximum degree two in grids and in leaper graphs, companion manuscript, 2026. \url{https://github.com/pidzso/ct90}, folder \texttt{densities}.
+
+\bibitem{Tu} D. Turturean, An exponential bound for robust sensitivity, preprint, Hexagon 2612.02501v3 (2026), \url{https://hexagonmath.org/2612.02501v3}.
+
+\bibitem{ZH} J. Zeng, X. Hou, On induced subgraph of Cartesian product of paths, \emph{J. Graph Theory} 107 (2024), no.~1, 169--180. Question numbers refer to arXiv:2306.04110.
+
+\end{thebibliography}}
+
+\end{document}

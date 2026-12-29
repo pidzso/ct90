@@ -1,0 +1,830 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Lat}{\Lambda}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\n}[1]{\bar{#1}}
+\newcommand{\la}{{\leftarrow}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\defi}{\operatorname{def}}
+
+\title{The density of sets of maximum degree two\\ in grids and in leaper graphs}
+\author{Bal\'azs Pej\'o\\[2pt] {\small CrySyS Lab, Budapest University of Technology and Economics, Budapest, Hungary}\\ {\small\texttt{pejo@crysys.hu}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A pseudosnake of a graph is a set of vertices that induces a subgraph of maximum degree at most $2$. Let $\Delta_k(2)$ be the largest density of a pseudosnake in the grid $\Z^k$, and $\tau(L)$ the largest density in the graph of a $(p,q)$-leaper $L$ on $\Z^2$, a chess piece that generalizes the knight; here $0<p<q$ are coprime and $p+q$ is odd. Beluhov asked for bounds on $\tau(L)$ and found it plausible that $\tau(L)=1/2$ for all these leapers. We prove $\tau(L)>1/2$ for all of them except the knight and at most six others, by explicit periodic sets. We also prove $\tau(L)\ge\Delta_4(2)\,(1-q/(p^2+q^2))$, which complements Beluhov's bound $\tau(L)\le\Delta_4(2)$, and $289/576\le\Delta_4(2)\le66/131$. For the knight we give a proof of $\tau=1/2$ that needs no computer; it bounds a pseudosnake on the $M\times N$ board by $(M+6)(N+6)/2$ cells. In three dimensions we prove $\Delta_3(2)=14/27$, the one value of the corresponding table for dimension at most $3$ that Elkies left open. The upper bound $14/27$ rests on a certificate of rational numbers that is verified by computer in exact arithmetic.
+\end{abstract}
+
+\noindent\textbf{Keywords:} pseudosnake, $k$-dependent set, leaper graph, knight graph, grid graph, density, discharging.
+
+\noindent\textbf{MSC 2020:} 05C69 (primary); 05C35, 05C63, 05B40 (secondary).
+
+\section{Introduction}\label{sec:intro}
+
+How many cells of a large chessboard can be occupied by knights if every knight may attack at most two others? The answer is about one half of the cells. In this paper we study the same question for other pieces and for grids of dimension three and four, where one half is often not the answer.
+
+A set $S$ of vertices of a graph has \emph{maximum degree at most $n$} if every vertex of $S$ has at most $n$ neighbours in $S$. For $n=2$ such a set is called a \emph{pseudosnake}. The name comes from induced paths and cycles, which are called snakes; they are pseudosnakes, and bounds for pseudosnakes bound their length. We consider two families of infinite graphs.
+
+The \emph{grid} $\Z^k$ has the integer points as vertices, and two points are neighbours if their distance is $1$. Let $\Delta_k(n)$ be the largest density of a set of maximum degree at most $n$ in $\Z^k$. These numbers were introduced by Elkies \cite{Elk98}; Matamala, Prisner and Rapaport \cite{MPR02} also studied them.
+
+For integers $0<p<q$, the \emph{$(p,q)$-leaper} moves from the cell $(x,y)$ of $\Z^2$ to the eight cells $(x\pm p,y\pm q)$ and $(x\pm q,y\pm p)$. The knight is the $(1,2)$-leaper, and the $(2,3)$-leaper is known as the zebra. The graph of the leaper has $\Z^2$ as its set of vertices, and the moves are its edges. We consider only \emph{skew free} leapers: $p$ and $q$ are coprime and $p+q$ is odd. For these the graph is connected; the graphs of leapers on finite boards are studied in \cite{Knu94}. Let $\tau(L)$ be the largest density of a pseudosnake in the graph of $L$, that is, the limit for $T\to\infty$ of the largest number of cells of a pseudosnake on the $T\times T$ board, divided by $T^2$ (Lemma~\ref{lem:density}).
+
+Beluhov \cite{Bel23} studied the longest snakes in the graphs of the king and the knight. He proved $\tau(L)=1/2$ for the knight and $1/2\le\tau(L)\le\Delta_4(2)$ for every skew free leaper, and he asked for the value of $\tau(L)$, or for interesting bounds \cite[Section~8, Question~2]{Bel23}. Since $\Delta_4(2)$ is known to be close to $1/2$, he wrote that ``it seems plausible that in fact $\tau(L)=1/2$ for all skew free leapers $L$''. This is not so.
+
+\begin{mainthm}\label{thm:A}
+Let $L$ be a skew free $(p,q)$-leaper, $p<q$.
+
+\smallskip
+\textup{(a)} If $p\ge4$, then $\tau(L)\ge\dfrac12+\dfrac1{4p^2q^2}$.
+
+\smallskip
+\textup{(b)} If $q\ge8$, then $\tau(L)\ge\dfrac12+\dfrac1{36(p^2+q^2)}$.
+
+\smallskip
+So $\tau(L)>1/2$ for every skew free leaper, except for the knight, where $\tau(L)=1/2$, and possibly for the six leapers $(1,4)$, $(1,6)$, $(2,3)$, $(2,5)$, $(2,7)$ and $(3,4)$.
+\end{mainthm}
+
+The bounds come from explicit sets. For example, the $(4,5)$-leaper has a pseudosnake with period $40$ in both directions that contains $801$ of the $1600$ cells of a period (Figure~\ref{fig:45}).
+
+\begin{mainthm}\label{thm:B}
+$\Delta_3(2)=14/27$. The value is attained by the set of all $(x,y,z)\in\Z^3$ for which the residue of $x+4y+10z$ modulo $27$ is one of
+\[
+0,\ 1,\ 4,\ 6,\ 7,\ 9,\ 11,\ 13,\ 14,\ 16,\ 19,\ 20,\ 22,\ 25.
+\]
+Consequently, for $m_1,m_2,m_3\ge3$, a pseudosnake in the Cartesian product of three cycles of lengths $m_1,m_2,m_3$ has at most $14m_1m_2m_3/27$ vertices, and this bound is attained if $27$ divides $m_1$, $m_2$ and $m_3$.
+\end{mainthm}
+
+Elkies determined all values $\Delta_k(n)$ with $k\le3$ except $\Delta_3(2)$. Theorem~\ref{thm:B} completes his table, which is Table~\ref{tab:delta}. The best bounds known to us were $110/216\le\Delta_3(2)\le36/67$, by Matamala, Prisner and Rapaport \cite{MPR02}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c|ccccccc}
+&$n=0$&$1$&$2$&$3$&$4$&$5$&$6$\\
+\hline
+$k=1$&$1/2$&$2/3$&$1$&&&&\\
+$k=2$&$1/2$&$1/2$&$2/3$&$4/5$&$1$&&\\
+$k=3$&$1/2$&$1/2$&$\mathbf{14/27}$&$2/3$&$3/4$&$6/7$&$1$
+\end{tabular}
+\caption{The densities $\Delta_k(n)$ for $k\le3$. All values but $\Delta_3(2)$ are in \cite[Section~5]{Elk98}.}\label{tab:delta}
+\end{table}
+
+\begin{mainthm}\label{thm:C}
+\textup{(a)} $\dfrac{289}{576}\le\Delta_4(2)\le\dfrac{66}{131}$.
+
+\smallskip
+\textup{(b)} For every skew free $(p,q)$-leaper $L$, $\quad\Delta_4(2)\Bigl(1-\dfrac{q}{p^2+q^2}\Bigr)\le\tau(L)\le\Delta_4(2)$.
+\end{mainthm}
+
+In decimals, (a) reads $0.50173\ldots\le\Delta_4(2)\le0.50381\ldots$; the bounds in \cite{MPR02} were $649/1296=0.50077\ldots$ and $20/39=0.51282\ldots$. By (b), $\tau(L)$ tends to $\Delta_4(2)$ as $q\to\infty$. The upper bound in (b) is Beluhov's.
+
+\begin{mainthm}\label{thm:D}
+A pseudosnake of the knight on the $M\times N$ board has at most $(M+6)(N+6)/2$ cells.
+\end{mainthm}
+
+So $\tau(L)\le1/2$ for the knight. This is known: Beluhov's proof reduces it to a statement on a weighted patch of $68$ cells, which he checked with constraint solvers, and he asked for a proof that can be read by humans \cite[Section~8]{Bel23}. The proof of Theorem~\ref{thm:D} needs no computer. Its finite part is one table with twelve rows (Table~\ref{tab:rows}).
+
+\paragraph{The six remaining leapers.} For the six leapers excluded in Theorem~\ref{thm:A} we do not know whether $\tau(L)>1/2$. For five of them Proposition~\ref{prop:five} gives upper bounds slightly below $66/131$. Section~\ref{sec:five} also explains in which respect these five differ from the leapers of Theorem~\ref{thm:A}: a pseudosnake of density above $1/2$ would need a different structure.
+
+\paragraph{Relation to earlier work.} The basic tool for leapers is the map $\pi$ from $\Z^4$ onto $\Z^2$ that sends the four unit vectors to four of the moves. It turns the graph of $L$ into a quotient of the grid $\Z^4$. Beluhov used it for $\tau(L)\le\Delta_4(2)$. The convergence of $\tau(L)$ to $\Delta_4(2)$ is an instance of a general principle for graph parameters on bounded degree graphs of slow growth, see Elek \cite{Ele10} and Newman and Sohler \cite{NS13}. We give a short direct proof with an explicit error term, for all Cayley graphs of $\Z^r$ (Proposition~\ref{prop:transfer}). To our knowledge, Theorems~\ref{thm:A} and~\ref{thm:B}, both bounds in Theorem~\ref{thm:C}(a) and the lower bound in Theorem~\ref{thm:C}(b) are new, and no earlier proof of $\tau(L)\le1/2$ for the knight avoids the computer.
+
+Our sets of density above $1/2$ are chessboard colour classes in which the two colours are exchanged on a suitable set $C$. Chung, F\"uredi, Graham and Seymour \cite{CFGS88} used this device in the hypercube, and Matamala, Prisner and Rapaport \cite{MPR02} carried sets from hypercubes to grids. Combined with Huang's theorem \cite{Hua19}, these results determine for which $n$ the density $\Delta_k(n)$ exceeds $1/2$, namely for $n\ge\sqrt k$ (Proposition~\ref{prop:sqrt}); this also follows from a result of Hong, Wu and Xia on products of paths \cite{HWX26}. This refutes a conjecture of Elkies \cite[Conjecture~B]{Elk98}. How fast $\Delta_k(n)-1/2$ decreases when $k$ and $n$ grow is treated in the companion paper \cite{PejB}.
+
+That a pseudosnake of the $4$-cube has at most $9$ vertices is due to Danzer and Klee \cite{DK67}, as quoted in \cite{MPR02}. We need the structure of the sets with $9$ vertices and give a short proof (Lemma~\ref{lem:nine}).
+
+\paragraph{Idea of the proofs.} Every unit cube of $\Z^4$ holds at most $9$ of its $16$ points in a pseudosnake, and so does the image of such a cube in $\Z^2$, a set of $16$ cells that we call a cube of the leaper. The density exceeds $1/2$ only if cubes with $9$ cells outweigh those with at most $7$. For the knight, every cube with $9$ cells can be assigned to a cube nearby so that a cube with $8-j$ cells is chosen by at most $j$ others, for $j\ge0$. This is a discharging argument, and Table~\ref{tab:rows} contains it. In $\Z^4$ no such assignment exists. The upper bound $66/131$ comes from the observation that a cube with $9$ points contains an induced cycle of length $8$ that belongs to no other cube. For the lower bounds we exchange the colours on a set $C$ built from $3\times3$ squares, each of which has one more cell of one colour than of the other. If $p\ge4$, such a set can be chosen invariant under the kernel of $\pi$. If $q\ge8$, we take separated $7\times7$ squares in the $(x_1,x_4)$-plane of $\Z^4$, put everything outside them into $C$, and use the construction inside each of them.
+
+The upper bound in Theorem~\ref{thm:B} is a linear programming bound. To each subset of a $4\times4\times4$ window we assign a weighted density plus correction terms that vanish on average over all translates of a periodic set. With suitable corrections the largest value over all pseudosnakes of the window is exactly $14/27$.
+
+\paragraph{What is proved by hand and what is computed.} Theorems~\ref{thm:A}, \ref{thm:C} and~\ref{thm:D} and the lower bound in Theorem~\ref{thm:B} are proved by hand. Two statements are computed: Proposition~\ref{prop:cert}, the property of the correction terms on which the upper bound in Theorem~\ref{thm:B} rests, and Proposition~\ref{prop:sixty}, the infeasibility of $60$ finite systems, which is used only for Propositions~\ref{prop:five} and~\ref{prop:contrast}(b). A third computation gives the weaker bound in Remark~\ref{rem:35}, on which nothing else depends. Section~\ref{sec:comp} describes the computations.
+
+\section{Densities, leapers and the 4-cube}\label{sec:prelim}
+
+\subsection{Densities}
+
+Let $g_1,\dots,g_k\in\Z^r$ be such that the $2k$ elements $\pm g_1,\dots,\pm g_k$ are distinct and generate $\Z^r$. We write $G=\operatorname{Cay}(\Z^r;\pm g_1,\dots,\pm g_k)$ for the graph on $\Z^r$ in which $x$ is a neighbour of $x\pm g_i$ for $i=1,\dots,k$. The grid $\Z^k$ and the graphs of the leapers are of this form. A set $S\subseteq\Z^r$ is \emph{periodic} if it is invariant under translation by a subgroup of finite index in $\Z^r$; then it has a density. Let $\alpha_T$ be the largest size of a subset of $[0,T)^r\cap\Z^r$ of maximum degree at most $n$ in $G$.
+
+The \emph{upper density} of $S$ is $\limsup_{T\to\infty}|S\cap[-T,T)^r|/(2T)^r$.
+
+\begin{lemma}\label{lem:density}
+The limit $\Delta(G;n)=\lim_{T\to\infty}\alpha_T/T^r$ exists. It is the supremum of the densities of the periodic sets of maximum degree at most $n$, and no set of maximum degree at most $n$ has a larger upper density.
+\end{lemma}
+\begin{proof}
+For $T'\ge T$ the box $[0,T')^r$ is covered by $\lceil T'/T\rceil^r$ translates of $[0,T)^r$, so $\alpha_{T'}\le\lceil T'/T\rceil^r\alpha_T$. Hence $\limsup\alpha_{T'}/T'^r\le\alpha_T/T^r$ for every $T$, and the limit exists. The same covering bounds the upper density of any set of maximum degree at most $n$, in particular the density of a periodic one, by $\alpha_T/T^r$ for every $T$. Let $c$ be the largest absolute value of a coordinate of a $g_i$. The translates of $[0,T)^r$ by the vectors of $(T+c)\Z^r$ are so far apart that no edge joins two of them. So the translates of a largest set in $[0,T)^r$ form a periodic set of maximum degree at most $n$ and of density $\alpha_T/(T+c)^r$.
+\end{proof}
+
+We write $\Delta_k(n)=\Delta(\Z^k;n)$, and $\tau(L)=\Delta(G_L;2)$ for the graph $G_L$ of the leaper $L$.
+
+\subsection{Leapers as quotients of $\Z^4$}
+
+From here on $L$ is a skew free $(p,q)$-leaper. Put
+\[
+v_1=(p,q),\quad v_2=(q,p),\quad v_3=(-p,q),\quad v_4=(-q,p),\qquad \pi(x)=x_1v_1+x_2v_2+x_3v_3+x_4v_4 .
+\]
+The moves of $L$ are $\pm v_1,\dots,\pm v_4$. The image of $\pi$ contains $(0,2p)$, $(0,2q)$, $(2p,0)$ and $(2q,0)$, hence $(0,2)$ and $(2,0)$; as exactly one of $p,q$ is odd, it also contains a vector congruent to $(1,0)$ and one congruent to $(0,1)$ modulo $2$. So $\pi$ maps $\Z^4$ onto $\Z^2$. It maps the eight neighbours of $x$ one to one onto the eight neighbours of $\pi(x)$.
+
+Let $K$ be the kernel of $\pi$. If $\pi(x)=0$, then $p(x_1-x_3)+q(x_2-x_4)=0$ and $q(x_1+x_3)+p(x_2+x_4)=0$. Since $p,q$ are coprime, there are integers $a,b$ with $x_1-x_3=qa$, $x_2-x_4=-pa$, $x_1+x_3=pb$ and $x_2+x_4=-qb$. Then $qa\equiv pb$ and $pa\equiv qb$ modulo $2$, and as exactly one of $p,q$ is even, $a$ and $b$ are even. Hence
+\begin{equation}\label{eq:K}
+K=\langle u,w\rangle,\qquad u=(q,-p,-q,p),\quad w=(p,-q,p,-q).
+\end{equation}
+The vectors $u$ and $w$ are orthogonal, and $|u|^2=|w|^2=2(p^2+q^2)$.
+
+The \emph{parity sign} of a point is $s(x)=(-1)^{x_1+\dots+x_k}$. In $\Z^4$ it is invariant under $K$, because the coordinate sums of $u$ and $w$ are $0$ and $2(p-q)$.
+
+If $P\subseteq\Z^2$, then $S=\pi^{-1}(P)$ satisfies $S+K=S$, and the number of neighbours of $x$ in $S$ equals the number of neighbours of $\pi(x)$ in $P$. So $P$ is a pseudosnake of $L$ if and only if $S$ is a pseudosnake of $\Z^4$. If $P$ is periodic, then $S$ is periodic with the same density. Conversely every set $S\subseteq\Z^4$ with $S+K=S$ is the preimage of $\pi(S)$. This gives $\tau(L)\le\Delta_4(2)$, the upper bound in Theorem~\ref{thm:C}(b), as in \cite{Bel23}.
+
+\subsection{Cubes}
+
+A \emph{unit cube} of $\Z^4$ is a set $z+\{0,1\}^4$ with $z\in\Z^4$. Every point lies in $16$ unit cubes. Put
+\[
+W=\pi(\{0,1\}^4)-(0,p+q),\qquad Q_b=b+W\quad(b\in\Z^2).
+\]
+The sets $Q_b$ are the images of the unit cubes, and we call them the \emph{cubes} of $L$; $b$ is the \emph{centre} of $Q_b$. Since $\pi(1,1,1,1)=(0,2p+2q)$, the cells of $W$ are the points $\frac12(\pm v_1\pm v_2\pm v_3\pm v_4)$, and $W=-W$. Figure~\ref{fig:W} shows $W$ for the knight.
+
+By \eqref{eq:K} the entries of $iu+jw$ are, up to sign, $iq+jp$, $iq-jp$, $ip+jq$ and $ip-jq$. The largest absolute value is $\max(|i|q+|j|p,|i|p+|j|q)$, which is at least $q\ge2$ if $(i,j)\ne(0,0)$. The entries of the difference of two points of a unit cube are $0$ and $\pm1$. So $\pi$ is one to one on unit cubes, $W$ has $16$ cells, every cell of $\Z^2$ lies in exactly $16$ cubes, and two different unit cubes with the same image differ by a non-zero element of $K$. If $P\subseteq\Z^2$ and $S=\pi^{-1}(P)$, then $|P\cap Q_b|=|S\cap Q|$ for every unit cube $Q$ over $Q_b$.
+
+\subsection{Pseudosnakes of the 4-cube}
+
+The \emph{$4$-cube} is the graph of a unit cube of $\Z^4$. We write $-v$ for the antipode of a vertex $v$, the vertex at distance $4$ from it. Two vertices at distance $2$ have two common neighbours, and antipodes have none.
+
+\begin{lemma}\label{lem:nine}
+A pseudosnake of the $4$-cube has at most $9$ vertices. It has $9$ vertices exactly if it is the complement of $\{-h,t,-t\}$ and the four neighbours of $h$, for a vertex $h$ and one of the three antipodal pairs $\{t,-t\}$ at distance $2$ from $h$. In this case $h$ has no neighbour in the set, and the other eight vertices induce a cycle of length $8$ that has edges in all four directions.
+\end{lemma}
+
+We call a pseudosnake with $9$ vertices a \emph{nine-set}, and $h$ its \emph{lone vertex}. There are $16\cdot3=48$ nine-sets.
+
+\begin{proof}
+Let $X$ be a pseudosnake with $|X|=9$. Let $E$ and $O$ be the two classes of vertices of equal parity, named so that $|X\cap E|\ge5$, and put $H=X\cap O$ and $A=E\setminus X$. Then $|H|\le4$ and $|A|=8-(9-|H|)=|H|-1\le3$. A vertex of $H$ has four neighbours, all in $E$, and at most two of them are in $X$, so at least two are in $A$. The set $H$ is not empty, because $|E|=8$. If $|H|\le2$, then $|A|\le1$, which is impossible. If $|H|=3$, then the two vertices of $A$ have three common neighbours, which is impossible too. So $|H|=4$ and $|A|=3$.
+
+Suppose that no two vertices of $A$ are antipodes. We take one of them as the origin $0$ of $\{0,1\}^4$ and write $e_1,\dots,e_4$ for the unit vectors. The other two are $e_i+e_j$ and $e_i+e_l$ with $j\ne l$, since $e_i+e_j$ and the sum of the other two unit vectors are antipodes. So $e_i$ is a neighbour of all three. We move the origin to $e_i$ and rename the directions so that $A=\{e_1,e_2,e_3\}$. The vertices with at least two neighbours in $A$ are $0$, $e_1+e_2$, $e_1+e_3$ and $e_2+e_3$, so these form $H$. But $e_1+e_2+e_3$ is in $E$ and not in $A$. So it is in $X$, and it has three neighbours in $H$, a contradiction.
+
+So $A=\{t,-t,y\}$. No vertex is a neighbour of both $t$ and $-t$, so every vertex of $H$ is a neighbour of $y$, and $H$ consists of the four neighbours of $y$. With $h=-y$ this is the set of the lemma, because $O\setminus H$ is the set of the neighbours of $h$.
+
+Conversely, let $X$ be a set as in the lemma and let $y=-h$ be the origin, so that $h=e_1+e_2+e_3+e_4$; name the directions so that $\{t,-t\}=\{e_1+e_2,e_3+e_4\}$. Then $X$ consists of $h$, the $e_i$, and $e_1+e_3$, $e_1+e_4$, $e_2+e_3$, $e_2+e_4$. The vertex $h$ has no neighbour in $X$, and the other eight vertices induce the cycle
+\[
+e_1,\ e_1+e_3,\ e_3,\ e_2+e_3,\ e_2,\ e_2+e_4,\ e_4,\ e_1+e_4,
+\]
+in which each of the four directions occurs.
+
+Finally let $X$ be a pseudosnake with $|X|=10$. For every $v\in X$ the set $X\setminus\{v\}$ is a nine-set and induces $8$ edges. So all vertices have the same number $d$ of neighbours in $X$, and $5d-d=8$. Hence $d=2$, and no vertex of $X\setminus\{v\}$ is without a neighbour in this set, a contradiction. A larger pseudosnake contains one with $10$ vertices.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.62,every node/.style={font=\scriptsize}]
+\begin{scope}
+\foreach \a/\b/\c/\d in {-3/0/-2/-2,-3/0/-2/2,-3/0/-1/-1,-3/0/-1/1,-2/-2/-1/0,-2/-2/0/-3,-2/-2/0/-1,-2/2/-1/0,-2/2/0/1,-2/2/0/3,-1/-1/0/-3,-1/-1/0/1,-1/-1/1/0,-1/0/1/-1,-1/0/1/1,-1/1/0/-1,-1/1/0/3,-1/1/1/0,0/-3/1/-1,0/-3/2/-2,0/-1/1/1,0/-1/2/-2,0/1/1/-1,0/1/2/2,0/3/1/1,0/3/2/2,1/-1/3/0,1/0/2/-2,1/0/2/2,1/1/3/0,2/-2/3/0,2/2/3/0}{\draw[black!35,line width=0.3pt] (\a,\b)--(\c,\d);}
+\foreach \a/\b in {3/0,-3/0,0/3,0/-3,2/2,2/-2,-2/2,-2/-2,1/1,1/-1,-1/1,-1/-1,1/0,-1/0,0/1,0/-1}{\filldraw[fill=white,draw=black] (\a-0.42,\b-0.42) rectangle (\a+0.42,\b+0.42);}
+\foreach \a/\b/\t in {3/0/3{,}0,-3/0/\n3{,}0,0/3/0{,}3,0/-3/0{,}\n3,2/2/2{,}2,2/-2/2{,}\n2,-2/2/\n2{,}2,-2/-2/\n2{,}\n2,1/1/1{,}1,1/-1/1{,}\n1,-1/1/\n1{,}1,-1/-1/\n1{,}\n1,1/0/1{,}0,-1/0/\n1{,}0,0/1/0{,}1,0/-1/0{,}\n1}{\node at (\a,\b) {$\t$};}
+\fill (0,0) circle (0.07);
+\end{scope}
+\begin{scope}[shift={(9.5,0)}]
+\foreach \a/\b in {3/0,-3/0,0/3,0/-3,2/2,2/-2,-2/2,-2/-2,1/1,1/-1,-1/1,-1/-1,1/0,-1/0,0/1,0/-1}{\draw[black!60] (\a-0.42,\b-0.42) rectangle (\a+0.42,\b+0.42);}
+\foreach \a/\b in {-2/-2,-1/-1,-1/0,0/-3,0/1,1/1,2/2,3/0}{\fill[black!25] (\a-0.42,\b-0.42) rectangle (\a+0.42,\b+0.42);}
+\foreach \a/\b/\c/\d in {-2/-2/-1/0,-2/-2/0/-3,-1/-1/0/-3,-1/-1/0/1,-1/0/1/1,0/1/2/2,1/1/3/0,2/2/3/0}{\draw[line width=0.9pt] (\a,\b)--(\c,\d);}
+\foreach \a/\b in {-2/-2,-1/-1,-1/0,0/-3,0/1,1/1,2/2,3/0}{\fill (\a,\b) circle (0.1);}
+\fill[black!75] (-1.42,0.58) rectangle (-0.58,1.42);\node[white] at (-1,1) {$h$};
+\foreach \a/\b/\t in {1/-1/{-h},2/-2/t,-2/2/{-t}}{\node at (\a,\b) {$\t$};}
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the $16$ cells of the cube $W$ of the knight, centre $(0,0)$, with the $32$ knight moves between them; a bar is a minus sign. They form the graph of the $4$-cube, and $c$, $-c$ are antipodes. Right: a nine-set of $W$, its lone vertex $h$ and its $8$-cycle; $h=(-1,1)$, $t=(2,-2)$.}\label{fig:W}
+\end{figure}
+
+\section{Sets of density above one half}\label{sec:lower}
+
+\subsection{Exchanging colours}
+
+\begin{lemma}\label{lem:sides}
+Let $C\subseteq\Z^k$ be such that every $x\in\Z^k$ has at most $n$ neighbours on the other side of $C$; that is, at most $n$ neighbours outside $C$ if $x\in C$, and at most $n$ neighbours in $C$ if $x\notin C$. Then the set
+\[
+S(C)=\{x\notin C:\ s(x)=1\}\cup\{x\in C:\ s(x)=-1\}
+\]
+has maximum degree at most $n$. If $C$ is periodic, the density of $S(C)$ is $1/2-m$, where $m$ is the mean of $s\cdot\one_C$ over $\Z^k$.
+\end{lemma}
+\begin{proof}
+Neighbours have different parity signs. So of two neighbours on the same side of $C$ exactly one is in $S(C)$, and of two neighbours on different sides both or none are in $S(C)$. Hence the neighbours in $S(C)$ of a point of $S(C)$ are its neighbours on the other side of $C$. The indicator of $S(C)$ is $\frac12(1+s(1-2\cdot\one_C))$, and $s$ has mean $0$.
+\end{proof}
+
+We need suitable sets in the plane. A \emph{box} is a $3\times3$ square of cells of $\Z^2$. The \emph{cross} of a box is the box together with the $12$ cells next to it, which is a $5\times5$ square without its four corners (Figure~\ref{fig:boxes}). The norm of a vector of $\Z^2$ is its maximum norm, and distances of centres are measured in it; $|t|$ is the Euclidean length.
+
+\begin{lemma}\label{lem:boxes}
+Let $V\subseteq\Z^2$ be a union of boxes such that the centres of any two of them have distance at least $5$ or differ by $(\pm4,\pm4)$. Then every cell of $V$ has at most two neighbours outside $V$, and every cell outside $V$ has at most one neighbour in $V$. The sum of $(-1)^{a+b}$ over the cells $(a,b)$ of a box with centre $(a_0,b_0)$ is $(-1)^{a_0+b_0}$.
+\end{lemma}
+\begin{proof}
+The crosses of two boxes are disjoint: if the centres have distance at least $5$, the two $5\times5$ squares are disjoint, and if they differ by $(\pm4,\pm4)$, the squares meet in one corner cell, which belongs to neither cross. A corner of a box has two neighbours outside the box, and the other cells have at most one. A cell outside $V$ with a neighbour in $V$ lies in the cross of a box. It lies in no other cross, and it has exactly one neighbour in that box. In the sum five cells have the sign of the centre and four have the other sign.
+\end{proof}
+
+\begin{proposition}\label{prop:576}
+$\Delta_4(2)\ge1/2+1/24^2=289/576$.
+\end{proposition}
+\begin{proof}
+Let $\Gamma$ be the lattice of the vectors $i(4,4)+j(5,-1)=(4i+5j,4i-j)$. It has index $24$ in $\Z^2$, and the coordinate sums of its vectors are even. Its non-zero vectors have norm at least $5$, except $\pm(4,4)$. Indeed, let both coordinates have absolute value at most $4$. Their difference is $6j$, so $j\in\{0,1,-1\}$. If $j=1$, then $2\le4i+5\le4$, which is impossible; $j=-1$ is symmetric, and $j=0$ leaves $\pm(4,4)$. So the boxes centred at the points of $\Gamma$ satisfy the condition of Lemma~\ref{lem:boxes}. Let $V$ be their union and
+\[
+C=\{x\in\Z^4:\ (x_1,x_3)\in V\ \text{ or }\ (x_2,x_4)\in V\}.
+\]
+We check the condition of Lemma~\ref{lem:sides} for $n=2$. A point outside $C$ has at most one neighbour in $C$ by a change of $x_1$ or $x_3$ and at most one by a change of $x_2$ or $x_4$. Let $(x_1,x_3)\in V$ and $(x_2,x_4)\notin V$. A change of $x_2$ or $x_4$ stays in $C$, and at most two changes of $x_1$ or $x_3$ leave $V$. The case with $V$ and its complement exchanged is the same. If both pairs are in $V$, no neighbour is outside $C$.
+
+By Lemma~\ref{lem:boxes} the mean of $(-1)^{a+b}\one_V(a,b)$ over $\Z^2$ is $1/24$, so that of $(-1)^{a+b}(1-\one_V(a,b))$ is $-1/24$. Since $1-\one_C(x)=(1-\one_V(x_1,x_3))(1-\one_V(x_2,x_4))$, the mean of $s\cdot(1-\one_C)$ is $1/24^2$, and that of $s\cdot\one_C$ is $-1/24^2$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.2]
+\begin{scope}
+\clip (-0.5,-0.5) rectangle (22.5,21.5);
+\foreach \i in {-3,...,6}{\foreach \j in {-5,...,5}{\pgfmathsetmacro\u{4*\i+5*\j}\pgfmathsetmacro\v{4*\i-\j}
+\fill[black!14] (\u-2.5,\v-1.5) rectangle (\u+2.5,\v+1.5);\fill[black!14] (\u-1.5,\v-2.5) rectangle (\u+1.5,\v+2.5);
+\fill[black!60] (\u-1.5,\v-1.5) rectangle (\u+1.5,\v+1.5);}}
+\draw[black!30,line width=0.15pt,shift={(-0.5,-0.5)}] (0,0) grid (23,22);
+\end{scope}
+\begin{scope}[shift={(28,10.5)}]
+\clip (-2.5,-11) rectangle (19.5,11);
+\fill[black!25] (-3,-11.5) rectangle (20,11.5);
+\foreach \i in {-2,...,3}{\foreach \j in {-2,...,2}{\pgfmathsetmacro\u{8*\i+\j}\pgfmathsetmacro\v{\i-8*\j}\fill[white] (\u-0.5,\v-0.5) rectangle (\u+6.5,\v+6.5);}}
+\draw[black!30,line width=0.15pt,shift={(-0.5,-0.5)}] (-3,-12) grid (21,13);
+\draw[line width=0.9pt] (-0.5,-0.5) rectangle (6.5,6.5);
+\end{scope}
+\begin{scope}[shift={(54,0)}]
+\clip (-0.55,-0.55) rectangle (6.55,21.55);
+\foreach \k in {0,...,3}{\pgfmathsetmacro\v{6*\k}
+\fill[black!14] (0.5,\v-1.5) rectangle (5.5,\v+1.5);\fill[black!14] (1.5,\v-2.5) rectangle (4.5,\v+2.5);
+\fill[black!60] (1.5,\v-1.5) rectangle (4.5,\v+1.5);}
+\draw[black!30,line width=0.15pt,shift={(-0.5,-0.5)}] (0,0) grid (7,22);
+\draw[line width=0.9pt] (-0.5,-1) -- (-0.5,22) (6.5,-1) -- (6.5,22);
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the boxes (dark) centred at the lattice $\Gamma$ of Proposition~\ref{prop:576} and their crosses (light). Middle: the squares $B+\Lat$ (white) in the $(x_1,x_4)$-plane for the $(1,8)$-leaper, with $B=[0,6]^2$ outlined; the grey part belongs to $C$ in the proof of Theorem~\ref{thm:A}(b). Right: the boxes of $V$ in the $(x_1,x_3)$-plane over the seven columns $0\le x_1\le6$ of $B$.}\label{fig:boxes}
+\end{figure}
+
+\subsection{Proof of Theorem~\ref{thm:A}}
+
+If $C\subseteq\Z^4$ satisfies the condition of Lemma~\ref{lem:sides} with $n=2$ and $C+K=C$, then $S(C)+K=S(C)$, because $s$ is invariant under $K$. So $\pi(S(C))$ is a pseudosnake of $L$ with the same density. In both parts we construct such a set $C$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}\textup{(a)}]
+Let $p\ge4$. Let $V$ be the union of the boxes centred at the points of the lattice $\langle(p,p),(q,-q)\rangle$, let $F$ be the union of those centred at the points of $\langle(p,-p),(q,q)\rangle$, and put
+\[
+C=\{x\in\Z^4:\ (x_1,x_3)\in V\ \text{ or }\ (x_2,x_4)\in F\}.
+\]
+The vector $i(p,p)+j(q,-q)$ has norm $|i|p+|j|q$. For a non-zero vector this is at least $5$, except that it is $4$ for $p=4$ and the vectors $\pm(4,4)$. So $V$ satisfies the condition of Lemma~\ref{lem:boxes}, and so does its mirror image $F$. Adding $u$ and $w$ changes $(x_1,x_3)$ by $(q,-q)$ and $(p,p)$, and $(x_2,x_4)$ by $(-p,p)$ and $(-q,-q)$. Hence $C+K=C$. That every point has at most two neighbours on the other side of $C$ is shown as in the proof of Proposition~\ref{prop:576}. The centres have even coordinate sums, and both lattices have index $2pq$. So, as there, the mean of $s\cdot\one_C$ is $-(1/(2pq))^2$, and the density of $S(C)$ is $1/2+1/(4p^2q^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}\textup{(b)}]
+Let $q\ge8$. We project $\Z^4$ to the $(x_1,x_4)$-plane. The images of $u$ and $w$ are $(q,p)$ and $(p,-q)$, so $K$ is mapped one to one onto the lattice $\Lat=\langle(q,p),(p,-q)\rangle$ of index $p^2+q^2$. A non-zero vector $t=i(q,p)+j(p,-q)$ of $\Lat$ has norm at least $q$: otherwise $(i^2+j^2)(p^2+q^2)=|t|^2<2q^2$, so $i^2+j^2=1$, and then the norm of $t$ is $q$. Let $B=[0,6]^2$. As $q\ge8$, for any two different translates of $B$ by vectors of $\Lat$ there is a coordinate in which at least one integer lies strictly between their ranges. We say that the translates are separated. This has two consequences.
+
+(i) \emph{No point of one translate is equal or adjacent to a point of another.}
+
+(ii) \emph{A point $c=(c_1,c_2)$ outside $B+\Lat$ has at most two neighbours in $B+\Lat$.} It is enough to show that $c+e$ and $c+f$ are not both in $B+\Lat$ if $e=(e_1,0)$ is a horizontal and $f=(0,f_2)$ a vertical unit vector. If both lie in one translate, then the first coordinate of $c+f$ and the second coordinate of $c+e$ show that $c$ lies in it too, a contradiction. If they lie in two translates, the ranges of these contain $c_1+e_1$ and $c_1$ in the first coordinate, and $c_2$ and $c_2+f_2$ in the second. So in neither coordinate does an integer lie strictly between the ranges, which contradicts the separation.
+
+Let $V$ be the union of the boxes centred at $(3,6j)$, $j\in\Z$. It satisfies the condition of Lemma~\ref{lem:boxes}. For $x\in\Z^4$ with $(x_1,x_4)\in B+\Lat$ let $\hat x$ be the unique element of $x+K$ with $(\hat x_1,\hat x_4)\in B$. We define $C$ as the set of all $x$ for which
+\[
+(x_1,x_4)\notin B+\Lat,\quad\text{or}\quad(\hat x_1,\hat x_3)\in V,\quad\text{or}\quad(\hat x_4,\hat x_2)\in V .
+\]
+Then $C+K=C$. We count the neighbours of $x$ on the other side of $C$. By the invariance under $K$ we may assume that $(x_1,x_4)$ is outside $B+\Lat$ or in $B$. If it is outside, then $x\in C$, a change of $x_2$ or $x_3$ stays in $C$, and by (ii) at most two of the other neighbours are outside $C$.
+
+Let $(x_1,x_4)\in B$, and put $V^+=V\cup\{(a,b)\in\Z^2:a\notin[0,6]\}$. By (i), a change of $x_1$ or $x_4$ by $1$ stays in $B$ or leads out of $B+\Lat$, hence into $C$. So $x$, and likewise each of its neighbours, is in $C$ if and only if its pair $(x_1,x_3)$ or its pair $(x_4,x_2)$ is in $V^+$. If a pair of $x$ is in $V^+$, then it is in $V$ and has at most two neighbours outside $V^+$. A cell $(a,b)\notin V^+$ has at most one neighbour in $V^+$: if $1\le a\le5$, this is Lemma~\ref{lem:boxes}, and if $a$ is $0$ or $6$, the only one is outside the strip $0\le a\le6$, since the boxes of $V$ have $2\le a\le4$. So $x$ has at most two neighbours on the other side of $C$, as in the proof of Proposition~\ref{prop:576}, and $C$ satisfies the condition of Lemma~\ref{lem:sides} with $n=2$.
+
+The mean of $s\cdot\one_C$ is minus the mean of $s\cdot(1-\one_C)$, to which only the points over $B+\Lat$ contribute. The translates of $B$ contribute the same as $B$, since elements of $K$ do not change $s$. Over $B$ we have $1-\one_C=(1-\one_V(x_1,x_3))(1-\one_V(x_4,x_2))$. We average over $x_2$ and $x_3$ modulo $6$. The sum of these averages over $(x_1,x_4)\in B$ is the square of
+\[
+\sum_{a=0}^{6}\ \frac16\sum_{b=0}^{5}(-1)^{a+b}\,(1-\one_V(a,b))=\frac16,
+\]
+because $V$ has one box per six units of $b$, and its centre $(3,6j)$ has an odd coordinate sum. So the mean of $s\cdot\one_C$ is $-\frac1{36}\cdot\frac1{p^2+q^2}$, and the density of $S(C)$ is $\frac12+\frac1{36(p^2+q^2)}$.
+\end{proof}
+
+The skew free leapers with $p\le3$ and $q\le7$ are $(1,2)$, $(1,4)$, $(1,6)$, $(2,3)$, $(2,5)$, $(2,7)$ and $(3,4)$. With $\tau(L)=1/2$ for the knight, which follows from Theorem~\ref{thm:D} and the lower bound in \cite{Bel23}, this completes the proof of Theorem~\ref{thm:A}.
+
+\begin{example}\label{ex:45}
+For the $(4,5)$-leaper, part (a) gives the density $1/2+1/1600$. The set $\pi(S(C))$ has period $40$ in both directions and $801$ cells in a period; it is shown in Figure~\ref{fig:45}. For the $(1,8)$-leaper, part (b) gives a set of density $1/2+1/2340=1171/2340$.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.21]
+\foreach \y/\a/\b in {%
+0/4/5,0/36/37,1/3/4,1/5/6,1/13/14,1/27/28,1/35/36,1/37/38,2/2/3,2/4/7,2/12/13,2/14/16,2/18/19,2/22/23,2/25/27,2/28/29,2/34/37,2/38/39,3/1/2,3/3/8,%
+3/9/10,3/11/18,3/19/22,3/23/30,3/31/32,3/33/38,3/39/40,4/0/1,4/2/9,4/10/31,4/32/39,5/1/8,5/9/32,5/33/40,6/2/7,6/8/9,6/11/17,6/18/20,6/21/23,6/24/30,%
+6/32/33,6/34/39,7/3/6,7/7/8,7/12/14,7/15/16,7/17/18,7/20/21,7/23/24,7/25/26,7/27/29,7/33/34,7/35/38,8/4/5,8/6/7,8/14/15,8/26/27,8/34/35,8/36/37,9/3/4,%
+9/5/6,9/13/14,9/27/28,9/35/36,9/37/38,10/4/6,10/12/13,10/15/16,10/25/26,10/28/29,10/35/37,11/3/7,11/11/12,11/13/15,11/16/17,11/19/20,11/21/22,11/24/25,%
+11/26/28,11/29/30,11/34/38,12/2/8,12/10/11,12/12/16,12/17/19,12/20/21,12/22/24,12/25/29,12/30/31,12/33/39,13/1/2,13/3/8,13/9/10,13/11/18,13/19/22,%
+13/23/30,13/31/32,13/33/38,13/39/40,14/2/7,14/8/9,14/11/17,14/18/20,14/21/23,14/24/30,14/32/33,14/34/39,15/2/8,15/10/11,15/12/16,15/17/19,15/20/21,%
+15/22/24,15/25/29,15/30/31,15/33/39,16/3/7,16/11/12,16/13/15,16/16/17,16/19/20,16/21/22,16/24/25,16/26/28,16/29/30,16/34/38,17/3/6,17/7/8,17/12/14,%
+17/15/16,17/17/18,17/20/21,17/23/24,17/25/26,17/27/29,17/33/34,17/35/38,18/2/3,18/4/7,18/12/13,18/14/16,18/18/19,18/22/23,18/25/27,18/28/29,18/34/37,%
+18/38/39,19/3/7,19/11/12,19/13/15,19/16/17,19/19/20,19/21/22,19/24/25,19/26/28,19/29/30,19/34/38,20/3/6,20/7/8,20/12/14,20/15/16,20/17/18,20/20/21,%
+20/23/24,20/25/26,20/27/29,20/33/34,20/35/38,21/3/7,21/11/12,21/13/15,21/16/17,21/19/20,21/21/22,21/24/25,21/26/28,21/29/30,21/34/38,22/2/3,22/4/7,%
+22/12/13,22/14/16,22/18/19,22/22/23,22/25/27,22/28/29,22/34/37,22/38/39,23/3/6,23/7/8,23/12/14,23/15/16,23/17/18,23/20/21,23/23/24,23/25/26,23/27/29,%
+23/33/34,23/35/38,24/3/7,24/11/12,24/13/15,24/16/17,24/19/20,24/21/22,24/24/25,24/26/28,24/29/30,24/34/38,25/2/8,25/10/11,25/12/16,25/17/19,25/20/21,%
+25/22/24,25/25/29,25/30/31,25/33/39,26/2/7,26/8/9,26/11/17,26/18/20,26/21/23,26/24/30,26/32/33,26/34/39,27/1/2,27/3/8,27/9/10,27/11/18,27/19/22,%
+27/23/30,27/31/32,27/33/38,27/39/40,28/2/8,28/10/11,28/12/16,28/17/19,28/20/21,28/22/24,28/25/29,28/30/31,28/33/39,29/3/7,29/11/12,29/13/15,29/16/17,%
+29/19/20,29/21/22,29/24/25,29/26/28,29/29/30,29/34/38,30/4/6,30/12/13,30/15/16,30/25/26,30/28/29,30/35/37,31/3/4,31/5/6,31/13/14,31/27/28,31/35/36,%
+31/37/38,32/4/5,32/6/7,32/14/15,32/26/27,32/34/35,32/36/37,33/3/6,33/7/8,33/12/14,33/15/16,33/17/18,33/20/21,33/23/24,33/25/26,33/27/29,33/33/34,%
+33/35/38,34/2/7,34/8/9,34/11/17,34/18/20,34/21/23,34/24/30,34/32/33,34/34/39,35/1/8,35/9/32,35/33/40,36/0/1,36/2/9,36/10/31,36/32/39,37/1/2,37/3/8,%
+37/9/10,37/11/18,37/19/22,37/23/30,37/31/32,37/33/38,37/39/40,38/2/3,38/4/7,38/12/13,38/14/16,38/18/19,38/22/23,38/25/27,38/28/29,38/34/37,38/38/39,%
+39/3/4,39/5/6,39/13/14,39/27/28,39/35/36,39/37/38%
+}{\fill[black!70] (\a,\y) rectangle (\b,\y+1);}
+\draw[black!25,line width=0.1pt] (0,0) grid (40,40);
+\draw (0,0) rectangle (40,40);
+\foreach \a/\b in {0/3,0/13,0/27,0/37,3/0,12/12,12/28,13/0,15/15,15/25,25/15,25/25,27/0,28/12,28/28,37/0}{\filldraw[fill=white,draw=black,line width=0.5pt] (\a+0.5,\b+0.5) circle (0.42);}
+\end{tikzpicture}
+\caption{One period, $40\times40$ cells, of a pseudosnake of the $(4,5)$-leaper with $801$ cells (dark). The cell in the lower left corner is $(0,0)$. The circles mark the centres of the $16$ cubes that hold $9$ cells of the set; all other cubes hold $8$ (Proposition~\ref{prop:contrast}).}\label{fig:45}
+\end{figure}
+
+\section{Four dimensions and long leapers}\label{sec:four}
+
+\subsection{An upper bound for $\Delta_4(2)$}
+
+Let $S$ be a periodic pseudosnake of $\Z^4$ of density $\delta$. For a unit cube $Q$ put $\defi(Q)=\max(0,8-|S\cap Q|)$; we say that $Q$ \emph{has a deficit} if $\defi(Q)\ge1$. If $|S\cap Q|=9$, then $S\cap Q$ is a nine-set by Lemma~\ref{lem:nine}; let $h_Q$ be its lone vertex and $\gamma_Q$ its $8$-cycle. Let $\nu$ be the density of the unit cubes with $9$ points of $S$ and $\varepsilon$ the mean of $\defi(Q)$, both taken over the translates $z+\{0,1\}^4$, $z\in\Z^4$. Every point lies in $16$ unit cubes, so
+\begin{equation}\label{eq:mean}
+16\delta-8=\nu-\varepsilon .
+\end{equation}
+
+\begin{lemma}\label{lem:count}
+\textup{(a)} The cycles $\gamma_Q$ are components of the graph induced by $S$, and $\gamma_Q$, $\gamma_{Q'}$ are disjoint for $Q\ne Q'$.
+
+\textup{(b)} A point is $h_Q$ for at most four unit cubes $Q$.
+
+\textup{(c)} Let $e$ be one of the four vectors $\pm e_i$ for which $h_Q+e\in Q$. If $h_Q-e\in S$, then the unit cube $Q-e$ has a deficit.
+
+\textup{(d)} $\delta\ge\frac{33}4\nu-\varepsilon$.
+\end{lemma}
+\begin{proof}
+The proofs of (a) to (c) do not use that $S$ is periodic.
+
+(a) Every point of $\gamma_Q$ has two neighbours in $\gamma_Q$, hence no other neighbour in $S$. So $\gamma_Q$ is a component. As it has edges in all four directions, it lies in only one unit cube. Two different components are disjoint.
+
+(b) Let $h$ be a point of $S$. A unit cube $Q$ that contains $h$ is given by the vector $\sigma\in\{1,-1\}^4$ with $h+\sigma_ie_i\in Q$ for all $i$. Let $\Sigma$ be the set of the $\sigma$ whose cubes have $9$ points of $S$ and the lone vertex $h$. For such a cube the four points at distance $3$ from $h$ are in $\gamma_Q$. Of the six points $h+\sigma_ie_i+\sigma_je_j$, two antipodal ones are not in $S$ and four are in $\gamma_Q$, by Lemma~\ref{lem:nine}. The two missing ones correspond to a partition of the four directions into two pairs, which we call the missing pairs of $\sigma$.
+
+Two elements of $\Sigma$ do not differ in exactly one sign $\sigma_i$: otherwise $h+\sum_{j\ne i}\sigma_je_j$ would lie in both cycles, against (a). If $\sigma,\sigma'\in\Sigma$ differ exactly in the signs $i$ and $j$ and $k,l$ are the other two directions, then $h+\sigma_ke_k+\sigma_le_l$ is in both cubes. It is not in $S$, since otherwise it would lie in both cycles. So $\{k,l\}$, and with it $\{i,j\}$, is a missing pair of $\sigma$. Hence $\sigma$ has at most two elements of $\Sigma$ at distance $2$, and if there are two, they arise from $\sigma$ by changing the signs in one and in the other missing pair, so they are opposite to each other.
+
+We split $\Sigma$ into the vectors with an even and those with an odd number of negative signs. Two elements of one part have distance $2$ or are opposite. So a part has at most $1+2+1$ elements, and at most $1+1$ if it contains no two opposite vectors. If a part contains $a$ and $-a$, then the other part is empty, because every vector of the other parity differs from $a$ or from $-a$ in exactly one sign. So $|\Sigma|\le4$.
+
+(c) The four directions are equivalent under the symmetries of a nine-set, by the description in Lemma~\ref{lem:nine}. So let $h_Q=0$, $Q=\{0,1\}^4$, $e=e_4$, and let $\{e_1+e_2,e_3+e_4\}$ be the pair missing in $S$. The cube $Q-e_4$ consists of the facet $x_4=0$ of $Q$ and its translate at $x_4=-1$. The facet holds the four points $0$, $e_1+e_3$, $e_2+e_3$, $e_1+e_2+e_3$ of $S$. The last three lie on $\gamma_Q$, so by (a) their neighbours at $x_4=-1$ are not in $S$. The other five points at $x_4=-1$ are $-e_4$, $e_1-e_4$, $e_2-e_4$, $e_3-e_4$ and $e_1+e_2-e_4$. The point $-e_4$ is in $S$ and has the neighbour $0$ in $S$, so at most one of the next three is in $S$. So $S$ has at most $3$ points at $x_4=-1$ and at most $7$ in $Q-e_4$.
+
+(d) Let $\nu'$ be the density of the unit cubes $Q$ with $9$ points of $S$ for which $h_Q$ lies on a cycle $\gamma_{Q'}$. Then $h_Q$ has two neighbours in $S$, and both are outside $Q$. By (c), two of the unit cubes $Q-e$ have a deficit. A unit cube is of the form $Q-e$ for at most eight cubes $Q$. So $2\nu'\le8\varepsilon$. By (a) the cycles have density $8\nu$ together, and by (b) the points $h_Q$ that lie on no cycle have density at least $(\nu-\nu')/4$. So
+\[
+\delta\ge8\nu+\tfrac14(\nu-\nu')\ge\tfrac{33}4\nu-\varepsilon.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:lambda}
+Let $\lambda\ge1$. If $\nu\le\lambda\varepsilon$, then $\delta\le\dfrac{66\lambda-8}{131\lambda-15}$. Without any assumption on $\nu$ and $\varepsilon$, $\delta\le66/131$.
+\end{lemma}
+\begin{proof}
+Put $\theta=\frac{4(\lambda-1)}{33\lambda-4}$. Then $1-\frac{33}4\theta=\frac{29}{33\lambda-4}$ and $1-\theta=\frac{29\lambda}{33\lambda-4}$. So $\nu\le\lambda\varepsilon$ means that $\nu(1-\frac{33}4\theta)\le\varepsilon(1-\theta)$, or $\nu-\varepsilon\le\theta(\frac{33}4\nu-\varepsilon)$. With \eqref{eq:mean} and Lemma~\ref{lem:count}(d) we get $16\delta-8\le\theta\delta$, hence $\delta\le8/(16-\theta)$, which is the first bound. For $\theta=4/33$ the inequality $\nu-\varepsilon\le\theta(\frac{33}4\nu-\varepsilon)$ always holds, and $8/(16-4/33)=66/131$.
+\end{proof}
+
+With Lemma~\ref{lem:density} and Proposition~\ref{prop:576} this proves Theorem~\ref{thm:C}(a).
+
+\subsection{From $\Z^k$ to its quotients}
+
+Let $G=\operatorname{Cay}(\Z^r;\pm g_1,\dots,\pm g_k)$ be as in Section~\ref{sec:prelim}, with $r<k$, let $\pi\colon\Z^k\to\Z^r$ be the homomorphism with $\pi(e_i)=g_i$, and let $K$ be its kernel, which has rank $k-r$. A set $Y\subseteq\Z^k$ is \emph{admissible} if the following holds: if $x,x'\in Y$ and $x'=x+e+\kappa$ with $e\in\{0,\pm e_1,\dots,\pm e_k\}$ and $\kappa\in K$, then $\kappa=0$.
+
+\begin{lemma}\label{lem:window}
+Let $Y$ be a random admissible subset of $\Z^k$ such that every point of $\Z^r$ lies in $\pi(Y)$ with probability at least $\vartheta$. Then $\Delta(G;n)\ge\vartheta\,\Delta_k(n)$ for every $n$.
+\end{lemma}
+\begin{proof}
+If $Y$ is admissible, then $\pi$ is one to one on $Y$, and two points of $Y$ are neighbours if their images are. So if $S\subseteq\Z^k$ has maximum degree at most $n$, then so has $\pi(S\cap Y)$ in $G$.
+
+Now let $S$ be periodic with density $\delta$, invariant under the subgroup $\Pi$ of finite index, and let $t$ be uniformly distributed on $\Z^k/\Pi$, independent of $Y$. If $c\in\pi(Y)$, then the point $x\in Y$ with $\pi(x)=c$ is in $S+t$ with probability $\delta$. So $c\in\pi((S+t)\cap Y)$ with probability at least $\vartheta\delta$. For every $T$ the expected number of points of $\pi((S+t)\cap Y)$ in $[0,T)^r$ is therefore at least $\vartheta\delta T^r$. So $\alpha_T\ge\vartheta\delta T^r$, and $\delta$ can be chosen arbitrarily close to $\Delta_k(n)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}\textup{(b)}]
+The upper bound was shown in Section~\ref{sec:prelim}. Put $\mu=|u|^2=|w|^2=2(p^2+q^2)$ and
+\[
+Y_0=\{x\in\Z^4:\ q\le\langle u,x\rangle<\mu,\ q\le\langle w,x\rangle<\mu\}.
+\]
+The set $Y_0$ is admissible. Indeed, let $x,x'\in Y_0$ and $x'=x+e+au+bw$ as in the definition. As $u$ and $w$ are orthogonal, $\langle u,x'\rangle-\langle u,x\rangle=\langle u,e\rangle+a\mu$ and $|\langle u,e\rangle|\le q$. The left side has absolute value less than $\mu-q$, so $a=0$. In the same way $b=0$.
+
+Let $Y$ be a translate $Y_0+t$ with $t$ uniformly distributed on $(\Z/\mu\Z)^4$, represented in $[0,\mu)^4$. Let $c=\pi(x)$. If the residues of $\langle u,x-t\rangle$ and $\langle w,x-t\rangle$ modulo $\mu$ both lie in $[q,\mu)$, then some element of $x+K$ lies in $Y$, so $c\in\pi(Y)$. Two of the entries of $u$ are $q$ and $-p$, which are coprime, so $\langle u,x-t\rangle$ is uniformly distributed modulo $\mu$, and so is $\langle w,x-t\rangle$. Hence $c\in\pi(Y)$ with probability at least $1-2q/\mu=1-q/(p^2+q^2)$, and Lemma~\ref{lem:window} gives the lower bound.
+\end{proof}
+
+This proof does not use that the degree bound is $2$. For every $n$ the largest density $\Delta(G_L;n)$ of a set of maximum degree at most $n$ in the graph of $L$ satisfies
+\begin{equation}\label{eq:alln}
+\Delta_4(n)\Bigl(1-\frac q{p^2+q^2}\Bigr)\le\Delta(G_L;n)\le\Delta_4(n).
+\end{equation}
+
+\begin{proposition}\label{prop:transfer}
+Let $G=\operatorname{Cay}(\Z^r;\pm g_1,\dots,\pm g_k)$ with $2k$ distinct elements $\pm g_i$ that generate $\Z^r$, $r<k$, and let $\ell$ be the length of a shortest non-zero vector of $K$. Then for every $n\ge0$
+\[
+\Delta_k(n)\Bigl(1-\frac1\ell\Bigr)^{k-r}\le\Delta(G;n)\le\Delta_k(n).
+\]
+\end{proposition}
+\begin{proof}
+The preimage under $\pi$ of a periodic set of maximum degree at most $n$ is periodic, with the same density and maximum degree at most $n$. This gives the upper bound.
+
+For the lower bound let $\mathcal K$ be the real span of $K$, $\pr$ the orthogonal projection of $\R^k$ to $\mathcal K$, and
+\[
+\mathcal V=\{y\in\mathcal K:\ \langle y,\kappa\rangle\le\tfrac12|\kappa|^2\text{ for all }\kappa\in K\}
+\]
+the Voronoi cell of $K$, whose translates by $K$ tile $\mathcal K$. We have $\ell>1$, since no $g_i$ is $0$. Let $0<\theta<1-\frac1\ell$. For $\omega\in\mathcal K$ the set $Y_\omega=\{x\in\Z^k:\pr(x)-\omega\in\theta\mathcal V\}$ is admissible. Indeed, let $x,x'\in Y_\omega$ and $x'=x+e+\kappa$ with $\kappa\ne0$. Then $\langle\pr(x')-\pr(x),\kappa\rangle=\langle e,\kappa\rangle+|\kappa|^2\ge|\kappa|^2-|\kappa|\ge(1-\frac1\ell)|\kappa|^2$. On the other hand the conditions for $x'$ and $\kappa$ and for $x$ and $-\kappa$ give $\langle\pr(x')-\pr(x),\kappa\rangle\le\theta|\kappa|^2$, a contradiction.
+
+Let $\omega$ be uniformly distributed modulo $K$. A point $\pi(x)$ lies in $\pi(Y_\omega)$ if and only if $\pr(x)-\omega\in\theta\mathcal V+K$. This has probability $\operatorname{vol}(\theta\mathcal V)/\operatorname{vol}(\mathcal V)=\theta^{k-r}$. Lemma~\ref{lem:window} gives $\Delta(G;n)\ge\theta^{k-r}\Delta_k(n)$, and we let $\theta$ tend to $1-\frac1\ell$.
+\end{proof}
+
+So $\Delta(G;n)$ tends to $\Delta_k(n)$ along every sequence of such graphs with fixed $k$ and $n$ for which $\ell\to\infty$. For leapers, $\ell=\sqrt{2(p^2+q^2)}$, and Theorem~\ref{thm:C}(b) has the better constant, because its proof uses $|\langle u,e\rangle|\le q$ and not only $|\langle u,e\rangle|\le|u|$.
+
+\subsection{When does the density exceed one half?}
+
+The next statement combines published results. As far as we know, it has not been noted that it refutes Elkies's conjecture that $\Delta_k(n)=1/2$ for all $n<k$ \cite[Conjecture~B]{Elk98}.
+
+\begin{proposition}[{\cite{CFGS88}, \cite{MPR02}, \cite{Hua19}, \cite{HWX26}}]\label{prop:sqrt}
+Let $k\ge1$ and $n\ge0$. Then $\Delta_k(n)=1/2$ if and only if $n<\sqrt k$. So the conjecture is true for $k\le2$ and false for every $k\ge3$.
+\end{proposition}
+\begin{proof}
+A class of the chessboard colouring of $\Z^k$ shows $\Delta_k(n)\ge1/2$. If a periodic set has density greater than $1/2$, then one of the unit cubes $2z+\{0,1\}^k$, $z\in\Z^k$, which partition $\Z^k$, holds more than $2^{k-1}$ of its points. By Huang's theorem \cite{Hua19} one of these points has at least $\sqrt k$ neighbours among them. So $\Delta_k(n)=1/2$ if $n<\sqrt k$.
+
+Let $n\ge\sqrt k$. Chung, F\"uredi, Graham and Seymour \cite[Section~3]{CFGS88} construct a set $S$ of $2^{k-1}+1$ vertices of the hypercube $\{0,1\}^k$ such that $S$ and its complement have maximum degree at most $\lceil\sqrt k\,\rceil\le n$. By \cite[Proposition~13]{MPR02} there is a set of at least $|S|+(3^k-1)2^{k-1}=\frac12\,6^k+1$ vertices of maximum degree at most $n$ in the product of $k$ cycles of length $6$. Its preimage in $\Z^k$ has density at least $1/2+6^{-k}$.
+
+If $k\ge3$, then $\lceil\sqrt k\,\rceil<k$, so $n=\lceil\sqrt k\,\rceil$ contradicts the conjecture. For $k\le2$ all $n<k$ satisfy $n<\sqrt k$.
+\end{proof}
+
+The proof of \cite[Proposition~13]{MPR02} replaces a factor $\{0,1\}$ by a cycle of length $6$. If $S_0,S_1$ are the two layers of $S$ and $\bar S_0,\bar S_1$ their complements, the layers of the new set must be taken in the cyclic order $S_0,S_1,\bar S_1,S_1,S_0,\bar S_0$, which differs from the order printed in the authors' version. Two consecutive layers are then either $S_0$ and $S_1$ or complementary, and each layer is next to at most one layer of the first kind; so no degree grows, and the same holds for the complement of the new set. Its size is $|S|$ plus the number of vertices of two layers. Theorem~12 of \cite{MPR02}, $\Delta_k(n)\ge\frac23\cdot\frac{n+1}{k+1}$ for $1\le n\le k$, already contradicts the conjecture for $n=k-1$, $k\ge4$, and so does its Corollary~16, $\Delta_3(2)\ge110/216$, for $k=3$. The first step of the proof is also in \cite[Corollary~2.3]{PT20}. For products of paths of even order the threshold is in \cite{HWX26}; applied to long paths, its Corollary~5.3 also gives Proposition~\ref{prop:sqrt}, with the same bound $1/2+6^{-k}$.
+
+\begin{remark}\label{rem:n}
+Consider sets of maximum degree at most $n$ in the graph of a skew free leaper $L$. For $n\le1$ the largest density is exactly $1/2$, and for $n\ge4$ it is greater than $1/2$ for every $L$. Indeed, the graph of $L$ is bipartite, since every move changes the colour of the chessboard, so $\Delta(G_L;n)\ge1/2$, and $\Delta_4(1)=1/2$. For $n\ge4$ we use $\Delta_4(n)\ge\Delta_4(4)=2/3$ \cite[Proposition~4]{Elk98} and \eqref{eq:alln}. If $q\ge4$, then $q/(p^2+q^2)<1/q\le1/4$, and for $(2,3)$ this quotient is $3/13<1/4$, so the lower bound exceeds $1/2$. For the knight the set of all $(x,y)$ with $x\not\equiv0\pmod3$ has density $2/3$ and maximum degree $4$. For $n=3$ the sets of Theorem~\ref{thm:A} show that it is greater than $1/2$ for all $L$ but at most seven.
+\end{remark}
+
+\section{The knight}\label{sec:knight}
+
+In this section $L$ is the knight, ``neighbour'' means a knight move apart, and $P$ is a pseudosnake on the board. We write $v_1=(1,2)$, $v_2=(2,1)$, $v_3=(-1,2)$, $v_4=(-2,1)$. The cube $W$ consists of the $16$ cells
+\[
+(\pm3,0),\ (0,\pm3),\ (\pm2,\pm2),\ (\pm1,\pm1),\ (\pm1,0),\ (0,\pm1),
+\]
+see Figure~\ref{fig:W}. Two of them are neighbours exactly if they arise from points of the $4$-cube at distance $1$, see Figure~\ref{fig:W}, which shows all $32$ moves between them, and $c$, $-c$ are antipodes. The quarter turn $(x,y)\mapsto(-y,x)$ maps $v_1$ to $v_4$, $v_4$ to $-v_1$, $v_2$ to $v_3$ and $v_3$ to $-v_2$. So it maps $W$ onto itself and keeps neighbours. By Lemma~\ref{lem:nine} no cube holds more than $9$ cells of $P$.
+
+\paragraph{Twelve types.} The quarter turn splits the cells of $W$ into four orbits of four cells, those of $(3,0)$, $(-2,2)$, $(-1,1)$ and $(-1,0)$. A nine-set has exactly one lone vertex $h$. So each of the $48$ nine-sets can be turned in exactly one way such that $h$ is one of these four cells. With three pairs $\{t,-t\}$ for each $h$ there are $12$ types of nine-sets up to quarter turns.
+
+\paragraph{The rule.} We call $Q_b$ a \emph{$9$-cube} if it holds $9$ cells of $P$, and we put $\defi_b=\max(0,8-|P\cap Q_b|)$. Every $9$-cube sends $1$ to one cube, which is given by Table~\ref{tab:rows} and its quarter turns. The table is written with the receiving cube at centre $(0,0)$. In a row, $a$ is the centre of the $9$-cube, and $h$ and $t$ are taken relative to $a$: the nine cells of $P$ in $Q_a$ are $a+X$, where $X$ is the nine-set of $W$ with lone vertex $h$ and missing pair $\{t,-t\}$. To shorten the table, we write a cell $(x,y)$ as $xy$ and a minus sign as a bar, so $\n12$ is $(-1,2)$.
+
+Every type occurs in exactly one row. If a row is turned so that $h$ is one of the four cells above, its pair $\{t,-t\}$ is the following.
+\begin{center}
+\begin{tabular}{c|ccc}
+$h$&\multicolumn{3}{c}{row: one cell of the pair}\\
+\hline
+$(3,0)$&$2$: $(0,1)$&$6$: $(1,0)$&$11$: $(0,3)$\\
+$(-2,2)$&$7$: $(1,-1)$&$8$: $(1,1)$&$12$: $(2,2)$\\
+$(-1,1)$&$1$: $(2,-2)$&$3$: $(2,2)$&$4$: $(1,1)$\\
+$(-1,0)$&$5$: $(0,1)$&$9$: $(3,0)$&$10$: $(0,3)$
+\end{tabular}
+\end{center}
+
+\paragraph{Empty cells.} Let $Q_a$ be a $9$-cube. No cell of $P$ is
+
+(i) one of the other seven cells of $Q_a$, or
+
+(ii) a neighbour, not itself one of the nine cells, of one of the nine cells other than $a+h$, because these eight cells already have two neighbours in $P$ by Lemma~\ref{lem:nine}.
+
+For each row, Table~\ref{tab:rows} lists the cells of $Q_0=W$ that are in $P$, those that are empty by (i), those that are empty by (ii), and the remaining cells, which are called open and for which nothing is claimed. The entry $c\la d$ says that $c$ is a neighbour of the cell $d$, one of the eight cells of $a+X$ other than $a+h$; the cell $d$ need not lie in $Q_0$. Figure~\ref{fig:rows} shows the twelve rows.
+
+\begin{table}[p]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}c|ccc|l|l|p{6.6cm}|l@{}}
+row&$a$&$h$&$t$&in $P$&empty by (i)&empty by (ii)&open\\
+\hline
+1&$2\n1$&$\n11$&$2\n2$&$10$\ $30$\ $1\n1$\ $0\n3$&$22$\ $01$\ $\n1\n1$\ $2\n2$&$11{\la}30$\ $\n10{\la}1\n1$\ $0\n1{\la}20$\ $\n2\n2{\la}0\n3$&$03$\ $\n22$\ $\n11$\ $\n30$\\
+2&$20$&$30$&$01$&$11$\ $10$\ $30$\ $1\n1$&$\n10$&$03{\la}11$\ $22{\la}10$\ $\n11{\la}10$\ $01{\la}1\n1$\ $\n1\n1{\la}10$\ $0\n1{\la}11$\ $2\n2{\la}30$\ $0\n3{\la}1\n1$&$\n22$\ $\n30$\ $\n2\n2$\\
+3&$11$&$\n1\n1$&$2\n2$&$01$\ $10$\ $\n1\n1$&$22$&$\n22{\la}01$\ $\n11{\la}10$\ $\n30{\la}\n1\n1$\ $\n10{\la}02$\ $0\n1{\la}20$\ $1\n1{\la}01$\ $2\n2{\la}10$\ $0\n3{\la}\n1\n1$&$03$\ $11$\ $30$\ $\n2\n2$\\
+4&$2\n1$&$\n11$&$11$&$01$\ $10$\ $1\n1$\ $0\n3$&$22$\ $30$\ $\n1\n1$\ $2\n2$&$\n22{\la}01$\ $\n10{\la}1\n1$\ $0\n1{\la}20$\ $\n2\n2{\la}0\n3$&$03$\ $\n11$\ $11$\ $\n30$\\
+5&$20$&$\n10$&$01$&$11$\ $\n10$\ $10$\ $1\n1$&$30$&$03{\la}11$\ $\n22{\la}\n10$\ $01{\la}1\n1$\ $0\n1{\la}11$\ $\n2\n2{\la}\n10$\ $0\n3{\la}1\n1$&$22$\ $\n11$\ $\n30$\ $\n1\n1$\ $2\n2$\\
+6&$\n20$&$0\n3$&$01$&$\n11$\ $\n30$\ $\n10$\ $10$&$\n1\n1$&$03{\la}\n11$\ $\n22{\la}\n30$\ $22{\la}10$\ $11{\la}\n10$\ $0\n1{\la}\n11$\ $1\n1{\la}\n10$\ $\n2\n2{\la}\n10$\ $2\n2{\la}10$&$01$\ $30$\ $0\n3$\\
+7&$\n20$&$\n22$&$1\n1$&$\n11$\ $\n10$\ $10$&$\n30$\ $\n1\n1$&$03{\la}\n11$\ $\n22{\la}\n10$\ $22{\la}10$\ $11{\la}\n10$\ $0\n1{\la}\n11$\ $1\n1{\la}\n10$\ $\n2\n2{\la}\n10$\ $2\n2{\la}10$&$01$\ $30$\ $0\n3$\\
+8&$\n20$&$\n2\n2$&$1\n1$&\multicolumn{4}{l}{the same entries as in row $7$}\\
+9&$01$&$0\n1$&$03$&$\n11$\ $11$\ $\n10$\ $10$&none&$03{\la}\n11$\ $\n22{\la}\n10$\ $22{\la}10$\ $\n30{\la}\n11$\ $30{\la}11$\ $\n1\n1{\la}10$\ $0\n1{\la}11$\ $1\n1{\la}\n10$\ $\n2\n2{\la}\n10$\ $2\n2{\la}10$&$01$\ $0\n3$\\
+10&$01$&$0\n1$&$30$&\multicolumn{4}{l}{the same entries as in row $9$}\\
+11&$01$&$03$&$30$&\multicolumn{4}{l}{the same entries as in row $9$}\\
+12&$01$&$\n2\n2$&$2\n2$&$11$\ $\n10$\ $10$&$\n11$&$03{\la}11$\ $\n22{\la}\n10$\ $22{\la}10$\ $30{\la}11$\ $\n1\n1{\la}10$\ $0\n1{\la}11$\ $1\n1{\la}\n10$\ $\n2\n2{\la}\n10$\ $2\n2{\la}10$&$01$\ $\n30$\ $0\n3$\\
+\end{tabular}
+\caption{The twelve types of $9$-cubes and the cube with centre $(0,0)$ that receives their charge.}\label{tab:rows}
+\end{table}
+
+\begin{figure}[p]
+\centering
+\newcommand{\krow}[9]{\begin{scope}[shift={(12.2*#1,-9.6*#2)}]
+\foreach \x/\y in {#8}{\draw (\x-0.45,\y-0.45) rectangle (\x+0.45,\y+0.45);}
+\foreach \x/\y in {#7}{\filldraw[fill=black!14,draw=black!50] (\x-0.45,\y-0.45) rectangle (\x+0.45,\y+0.45);}
+\ifx\relax#6\relax\else\foreach \x/\y in {#6}{\filldraw[fill=black!14,draw=black!50] (\x-0.45,\y-0.45) rectangle (\x+0.45,\y+0.45);\draw (\x-0.25,\y-0.25)--(\x+0.25,\y+0.25) (\x-0.25,\y+0.25)--(\x+0.25,\y-0.25);}\fi
+\foreach \x/\y in {#4}{\fill[black!80] (\x-0.45,\y-0.45) rectangle (\x+0.45,\y+0.45);}
+\foreach \x/\y in {#5}{\fill[black!80] (\x,\y) circle (0.36);}
+\foreach \x/\y in {#9}{\fill[white] (\x,\y) circle (0.17);}
+\node[font=\small] at (-4.3,3.6) {#3};
+\end{scope}}
+\begin{tikzpicture}[scale=0.33]
+\krow{0}{0}{1}{0/-3,1/-1,1/0,3/0}{1/-2,2/-4,2/0,4/1,5/-1}{2/2,0/1,-1/-1,2/-2}{1/1,-1/0,0/-1,-2/-2}{0/3,-2/2,-1/1,-3/0}{1/0}
+\krow{1}{0}{2}{1/-1,1/0,1/1,3/0}{0/-2,0/2,2/-3,2/3,5/0}{-1/0}{0/3,2/2,-1/1,0/1,-1/-1,0/-1,2/-2,0/-3}{-2/2,-3/0,-2/-2}{5/0}
+\krow{2}{0}{3}{-1/-1,0/1,1/0}{0/0,0/2,1/4,2/0,3/3,4/1}{2/2}{-2/2,-1/1,-3/0,-1/0,0/-1,1/-1,2/-2,0/-3}{0/3,1/1,3/0,-2/-2}{0/0}
+\krow{3}{0}{4}{0/-3,0/1,1/-1,1/0}{2/-4,2/0,4/-3,4/1,5/-1}{2/2,3/0,-1/-1,2/-2}{-2/2,-1/0,0/-1,-2/-2}{0/3,-1/1,1/1,-3/0}{1/0}
+\krow{0}{1}{5}{-1/0,1/-1,1/0,1/1}{2/-3,2/3,4/-2,4/2,5/0}{3/0}{0/3,-2/2,0/1,0/-1,-2/-2,0/-3}{2/2,-1/1,-3/0,-1/-1,2/-2}{1/0}
+\krow{1}{1}{6}{-3/0,-1/0,-1/1,1/0}{-5/0,-4/2,-3/1,-2/-3,0/2}{-1/-1}{0/3,-2/2,2/2,1/1,0/-1,1/-1,-2/-2,2/-2}{0/1,3/0,0/-3}{-2/-3}
+\krow{2}{1}{7}{-1/0,-1/1,1/0}{-4/-2,-4/2,-3/-1,-2/-3,-2/-1,0/2}{-3/0,-1/-1}{0/3,-2/2,2/2,1/1,0/-1,1/-1,-2/-2,2/-2}{0/1,3/0,0/-3}{-4/2}
+\krow{3}{1}{8}{-1/0,-1/1,1/0}{-4/-2,-4/2,-3/-1,-2/1,-2/3,0/-2}{-3/0,-1/-1}{0/3,-2/2,2/2,1/1,0/-1,1/-1,-2/-2,2/-2}{0/1,3/0,0/-3}{-4/-2}
+\krow{0}{2}{9}{-1/0,-1/1,1/0,1/1}{-3/1,-2/3,0/0,2/3,3/1}{}{0/3,-2/2,2/2,-3/0,3/0,-1/-1,0/-1,1/-1,-2/-2,2/-2}{0/1,0/-3}{0/0}
+\krow{1}{2}{10}{-1/0,-1/1,1/0,1/1}{-2/3,0/-2,0/0,0/4,2/3}{}{0/3,-2/2,2/2,-3/0,3/0,-1/-1,0/-1,1/-1,-2/-2,2/-2}{0/1,0/-3}{0/0}
+\krow{2}{2}{11}{-1/0,-1/1,1/0,1/1}{-2/-1,0/0,0/2,0/4,2/-1}{}{0/3,-2/2,2/2,-3/0,3/0,-1/-1,0/-1,1/-1,-2/-2,2/-2}{0/1,0/-3}{0/4}
+\krow{3}{2}{12}{-1/0,1/0,1/1}{-2/-1,-1/2,0/2,0/4,1/2,3/1}{-1/1}{0/3,-2/2,2/2,3/0,-1/-1,0/-1,1/-1,-2/-2,2/-2}{0/1,-3/0,0/-3}{-2/-1}
+\end{tikzpicture}
+\caption{The rows of Table~\ref{tab:rows}. The squares are the cells of the receiving cube $W$: dark cells are in $P$, light grey cells are empty, by (i) if marked with a cross and by (ii) otherwise, and white cells are open. The discs are the other cells of $P$ in the $9$-cube, and a white dot marks the lone vertex $a+h$ of the nine-set.}\label{fig:rows}
+\end{figure}
+
+As an example we work out row $1$. The cell $h=(-1,1)$ has the neighbours $(1,0)$, $(0,3)$, $(-3,0)$ and $(0,-1)$ in $W$. Without these and without $-h=(1,-1)$, $t=(2,-2)$ and $-t=(-2,2)$ there remains the nine-set in Figure~\ref{fig:W},
+\[
+X=\{(-1,1),(3,0),(0,-3),(2,2),(-2,-2),(1,1),(-1,-1),(-1,0),(0,1)\}.
+\]
+Adding $a=(2,-1)$ gives the cells $(1,0)$, $(5,-1)$, $(2,-4)$, $(4,1)$, $(0,-3)$, $(3,0)$, $(1,-2)$, $(1,-1)$, $(2,0)$ of $P$; the first is $a+h$. Four of them are in $W$ and form the entry ``in $P$''. The seven cells left out become $(3,-1)$, $(2,2)$, $(-1,-1)$, $(2,-2)$, $(3,-2)$, $(4,-3)$, $(0,1)$, and four of them are in $W$; these are the entry (i). For the entry (ii), $(1,1)$ is a neighbour of $(3,0)$, $(-1,0)$ of $(1,-1)$, $(0,-1)$ of $(2,0)$, and $(-2,-2)$ of $(0,-3)$.
+
+\begin{lemma}\label{lem:AB}
+Every cube $Q_b$ receives at most $\defi_b$.
+\end{lemma}
+\begin{proof}
+We may assume that $b=(0,0)$ and that $Q_0$ receives something.
+
+\emph{First step: $Q_0$ holds at most $7$ cells of $P$.} We count the cells in $P$ and the open cells of the rows. Together these are $7$ in rows $2$, $3$ and $6$, $6$ in rows $7$ to $12$, $8$ in rows $1$ and $4$, and $9$ in row $5$. In rows $1$ and $4$ the cell $(1,0)$ is in $P$ and $(-1,1)$, $(0,3)$, $(-3,0)$ are open. As $(-1,1)$ is a neighbour of the other three, not all four are in $P$, so $P$ has at most $7$ cells in $Q_0$. In row $5$ the cell $(1,0)$ is in $P$ and has the four open neighbours $(2,2)$, $(2,-2)$, $(-1,1)$ and $(-1,-1)$, of which at most two are in $P$. So $P$ has at most $9-2$ cells in $Q_0$.
+
+\emph{Second step: $Q_0$ receives at most $1$, or it receives $2$ and holds at most $6$ cells of $P$.} Let $Z$ be the set of the cells of $P$ among $(1,0)$, $(0,1)$, $(-1,0)$, $(0,-1)$. By Table~\ref{tab:rows}, up to quarter turns, $Z=\{(1,0)\}$ in rows $1$ and $2$, and $Z=\{(1,0),(0,1)\}$ in rows $3$ and $4$. In rows $5$ to $12$ the set $Z$ contains $(1,0)$ and $(-1,0)$ and not $(0,-1)$, while $(0,1)$ is empty in row $5$ and open in the other rows. The set $Z$ depends on $P$ only. So it decides which of the following three cases holds, and it fixes the quarter turn in the first two cases and the quarter turn up to a half turn in the third. As a cell is the centre of only one cube, it suffices to find the possible centres $a$ of the $9$-cubes that send to $Q_0$.
+
+If $Z$ contains no opposite cells, we may assume that $Z$ is $\{(1,0)\}$ or $\{(1,0),(0,1)\}$. For $Z=\{(1,0)\}$ the $9$-cube is in row $1$ with centre $(2,-1)$ if $(1,1)\notin P$, and in row $2$ with centre $(2,0)$ if $(1,1)\in P$. For $Z=\{(1,0),(0,1)\}$ it is in row $4$ with centre $(2,-1)$ if $(-1,-1)\notin P$, and in row $3$ with centre $(1,1)$ if $(-1,-1)\in P$. So only one $9$-cube sends to $Q_0$.
+
+In the remaining case $Z$ contains exactly one pair of opposite cells, and we may assume that it is $(1,0)$, $(-1,0)$. Every $9$-cube that sends to $Q_0$ is then as in Table~\ref{tab:rows} or as in its image under the half turn. Let $Y$ be the set of the cells of $P$ among $(1,1)$, $(-1,1)$, $(-1,-1)$, $(1,-1)$. The possible centres and what they require are:
+\begin{center}
+\begin{tabular}{c|c|l}
+centre&rows&$Y$\\
+\hline
+$(0,1)$&$9,10,11,12$&$\{(1,1)\}$ or $\{(1,1),(-1,1)\}$\\
+$(0,-1)$&$9,10,11,12$&$\{(-1,-1)\}$ or $\{(-1,-1),(1,-1)\}$\\
+$(-2,0)$&$6,7,8$&$\{(-1,1)\}$\\
+$(2,0)$&$6,7,8$&$\{(1,-1)\}$\\
+$(2,0)$&$5$&contains $(1,1)$ and $(1,-1)$\\
+$(-2,0)$&$5$&contains $(-1,1)$ and $(-1,-1)$
+\end{tabular}
+\end{center}
+No set $Y$ satisfies two lines of this table, except that the set of all four cells satisfies the last two. So either one $9$-cube sends to $Q_0$, or there are two, both as in row $5$, with the centres $(2,0)$ and $(-2,0)$. In the second case the empty cells of row $5$ and their images under the half turn are the ten cells $(\pm3,0)$, $(0,\pm3)$, $(\pm2,\pm2)$, $(0,\pm1)$. So $Q_0$ holds at most $6$ cells of $P$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Let $P$ be a pseudosnake on the board $[0,M)\times[0,N)$. We sum $|P\cap Q_b|-8$ over the $(M+6)(N+6)$ centres $b\in[-3,M+3)\times[-3,N+3)$. The coordinates of the cells of $W$ have absolute value at most $3$, so the centre of every cube that meets $P$ is in this range. Every cell lies in $16$ cubes. So the sum is $16|P|-8(M+6)(N+6)$.
+
+By Lemma~\ref{lem:nine} the sum is also the number of $9$-cubes minus the sum of $\defi_b$ over the range. A cube that receives charge holds a cell of $P$, by Table~\ref{tab:rows}, so its centre is in the range. Hence the number of $9$-cubes equals the charge received in the range, which is at most the sum of $\defi_b$ by Lemma~\ref{lem:AB}. So $16|P|\le8(M+6)(N+6)$.
+\end{proof}
+
+\section{Five of the six open leapers}\label{sec:five}
+
+\subsection{Upper bounds}
+
+Let $L$ be a skew free $(p,q)$-leaper and $P$ a pseudosnake of $L$. As for the knight, a \emph{$9$-cube} is a cube $Q_b$ with $9$ cells of $P$, $\defi_b=\max(0,8-|P\cap Q_b|)$, and $Q_b$ has a deficit if $\defi_b\ge1$.
+
+\begin{proposition}[computed]\label{prop:sixty}
+Let $L$ be one of the leapers in Table~\ref{tab:five} and let $\rho$ be the number given there. If $Q_a$ is a $9$-cube of a pseudosnake $P$ of $L$, then there is a cube $Q_b$ with a deficit and $0<|a-b|^2\le\rho$.
+\end{proposition}
+
+For each leaper this is a statement on finitely many cells. We may assume $a=(0,0)$. The group of the eight symmetries of the square acts on the $48$ nine-sets of $W$ with $12$ orbits. For one nine-set $X$ from each orbit we ask for a set $P$ of cells of the cubes $Q_d$, $|d|^2\le\rho$, that is a pseudosnake, satisfies $P\cap Q_0=X$, and has at least $8$ cells in $Q_d$ for all $d$ with $0<|d|^2\le\rho$. These are $5\cdot12=60$ systems of linear inequalities in $0$-$1$ variables, and none of them has a solution. Section~\ref{sec:comp} describes the two computations.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c|rrr|ll}
+$L$&$\rho$&$|\Omega|$&$\lambda$&$\tau(L)\le$&\\
+\hline
+$(2,3)$&$52$&$441$&$55$&$1811/3595$&$=0.5037552\ldots$\\
+$(1,4)$&$125$&$853$&$106$&$6988/13871$&$=0.5037848\ldots$\\
+$(3,4)$&$260$&$1577$&$197$&$6497/12896$&$=0.5037996\ldots$\\
+$(2,5)$&$400$&$2257$&$282$&$18604/36927$&$=0.5038048\ldots$\\
+$(1,6)$&$1500$&$6761$&$845$&$27881/55340$&$=0.5038127\ldots$
+\end{tabular}
+\caption{Upper bounds for five leapers; $\Omega$ and $\lambda$ are defined in the proof of Proposition~\ref{prop:five}, and $66/131=0.5038167\ldots$.}\label{tab:five}
+\end{table}
+
+\begin{proposition}\label{prop:five}
+For the five leapers in Table~\ref{tab:five}, $\tau(L)$ is at most the value given there. All these values are smaller than $66/131$.
+\end{proposition}
+
+\begin{lemma}\label{lem:disjoint}
+Let $P$ be a pseudosnake of $L$. Each $9$-cube $Q_b$ contains a cycle of length $8$ that is a component of the graph induced by $P$, and the cycles of different $9$-cubes are disjoint.
+\end{lemma}
+\begin{proof}
+Let $S=\pi^{-1}(P)$, and let $Q$ be a unit cube over $Q_b$. As $\pi$ is one to one on $Q$, it maps $\gamma_Q$ onto a cycle of length $8$. Its cells have two neighbours in it and hence no other neighbour in $P$, so it is a component. Let $Q'$ be another unit cube with $9$ points of $S$. If $\pi(\gamma_Q)$ and $\pi(\gamma_{Q'})$ have a common cell, then $\gamma_Q$ and $\gamma_{Q'}+\kappa$ have a common point for some $\kappa\in K$. Since $S+K=S$, the set $\gamma_{Q'}+\kappa$ is the $8$-cycle of $Q'+\kappa$. So $Q=Q'+\kappa$ by Lemma~\ref{lem:count}(a), and $Q$ and $Q'$ have the same image.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:five}]
+Let $D$ be the set of all $d\in\Z^2$ with $0<|d|^2\le\rho$, and $\Omega=D+W$. Let $P$ be a periodic pseudosnake. By Proposition~\ref{prop:sixty} every $9$-cube $Q_a$ has a cube with a deficit whose centre is in $a+D$. Let every $9$-cube send $1$ to the first such cube in a fixed order of $D$. The amounts sent and received are then periodic. The $9$-cubes that send to $Q_b$ have their centres in $b+D$, because $D=-D$. By Lemma~\ref{lem:disjoint} their $8$-cycles are disjoint sets of $8$ cells in $b+\Omega$. So at most $\lambda=\lfloor|\Omega|/8\rfloor$ of them send to $Q_b$, and every cube receives at most $\lambda\defi_b$. The mean amount sent is the density $\nu$ of the $9$-cubes, and the mean amount received is at most $\lambda$ times the mean $\varepsilon$ of $\defi_b$. The numbers $\nu$ and $\varepsilon$ are the same for $S=\pi^{-1}(P)$, since $|S\cap(z+\{0,1\}^4)|=|P\cap Q_b|$ for $b=\pi(z)+(0,p+q)$, and preimages under $\pi$ of periodic sets have the same density. So $\nu\le\lambda\varepsilon$, and Lemma~\ref{lem:lambda} bounds the density of $P$ by $(66\lambda-8)/(131\lambda-15)$, which is the value in the table. The bound increases with $\lambda$ and tends to $66/131$. By Lemma~\ref{lem:density}, $\tau(L)$ is the supremum of the densities of periodic pseudosnakes.
+\end{proof}
+
+\subsection{A contrast}
+
+\begin{proposition}\label{prop:contrast}
+\textup{(a)} In the pseudosnakes $\pi(S(C))$ constructed in the proof of Theorem~\ref{thm:A} every cube holds $8$ or $9$ cells.
+
+\textup{(b)} For the five leapers in Table~\ref{tab:five}, every pseudosnake with a cube of $9$ cells has a cube with at most $7$ cells.
+\end{proposition}
+
+So for these five leapers a pseudosnake of density above $1/2$, if there is one, must contain both cubes with $9$ and cubes with at most $7$ cells, whereas in Theorem~\ref{thm:A} no cube has fewer than $8$.
+
+\begin{proof}
+Part (b) follows from Proposition~\ref{prop:sixty}. For (a) let $C$, $V$, $F$ and $B$ be as in the proof of Theorem~\ref{thm:A}. We count the points of $S=S(C)$ in a unit cube $Q$. As $Q$ has $8$ points with $s=1$ and $8$ with $s=-1$,
+\[
+|S\cap Q|=8-\sum_{x\in C\cap Q}s(x)=8+\sum_{x\in Q\setminus C}s(x).
+\]
+For a unit square $R=c+\{0,1\}^2$ of $\Z^2$ let $\sigma_V(R)$ be the sum of $(-1)^{a+b}$ over the points $(a,b)$ of $V\cap R$. By the condition on the centres, $R$ meets at most one box, and it meets it in $1$, $2$ or $4$ cells. So $\sigma_V(R)=0$, unless $R$ meets a box in one corner cell. In this case $\sigma_V(R)$ is the sign of this cell, which is the sign of the centre of the box, because a corner differs from the centre by $(\pm1,\pm1)$. The same holds for $F$. The sum of the signs over $R\setminus V$ is $-\sigma_V(R)$, since the sum over $R$ is $0$.
+
+Let $p\ge4$ and let $C$ be the set of part (a) of Theorem~\ref{thm:A}. Write $Q=R\times R'$ with $R$ in the $(x_1,x_3)$-plane and $R'$ in the $(x_2,x_4)$-plane. Then $Q\setminus C=(R\setminus V)\times(R'\setminus F)$, so $|S\cap Q|=8+\sigma_V(R)\sigma_F(R')$. All centres have even coordinate sums, so both factors are $0$ or $1$.
+
+Let $q\ge8$ and let $C$ be the set of part (b). Write $Q=R\times R'$ with $R$ in the $(x_1,x_4)$-plane and $R'$ in the $(x_2,x_3)$-plane. As the translates of $B$ are separated, $R$ meets at most one of them. If it meets none, then $Q\subseteq C$ and $|S\cap Q|=8$. Otherwise we may assume that it meets $B$, since $S$ and $s$ are invariant under $K$. Let $R_1$ and $R_2$ be the projections of $Q$ to the $(x_1,x_3)$-plane and the $(x_4,x_2)$-plane. Then $Q\setminus C$ is the product of the sets of the cells $(a,b)$ of $R_1\setminus V$ and of $R_2\setminus V$ with $0\le a\le6$. A column $a\notin[0,6]$ does not meet $V$, and the sum of the signs over its two cells in $R_1$ or $R_2$ is $0$. Hence $|S\cap Q|=8+\sigma_V(R_1)\sigma_V(R_2)$. The centres $(3,6j)$ have odd coordinate sums, so both factors are $0$ or $-1$.
+\end{proof}
+
+By \eqref{eq:mean} the cubes with $9$ cells have density $16(\delta-1/2)$ in these sets, where $\delta$ is the density of the set. For the $(4,5)$-leaper these are the $16$ cubes per period marked in Figure~\ref{fig:45}.
+
+In $\Z^4$ a unit cube with $9$ points need not be compensated at all.
+
+\begin{proposition}\label{prop:single}
+There is a pseudosnake of $\Z^4$ that has $9$ points in exactly one unit cube and $8$ points in every other unit cube.
+\end{proposition}
+\begin{proof}
+Let $V=\{(a,b)\in\Z^2:a,b\ge0\}$. A cell of $V$ has at most two neighbours outside $V$, and a cell outside $V$ has at most one neighbour in $V$. So $C=\{x:(x_1,x_3)\in V\text{ or }(x_2,x_4)\in V\}$ satisfies the condition of Lemma~\ref{lem:sides} with $n=2$, as in the proof of Proposition~\ref{prop:576}, and $S(C)$ is a pseudosnake. As in the proof of Proposition~\ref{prop:contrast}, a unit cube $R\times R'$ contains $8+\sigma_V(R)\sigma_V(R')$ points of $S(C)$. A unit square meets $V$ in $0$, $2$ or $4$ cells, and then $\sigma_V=0$, or it is $\{-1,0\}^2$ and meets $V$ in the cell $(0,0)$, and then $\sigma_V=1$. So the product is $1$ for one unit cube and $0$ for all others.
+\end{proof}
+
+\section{The value $\Delta_3(2)=14/27$}\label{sec:three}
+
+\subsection{The lower bound}
+
+Let $A$ be the set of the $14$ residues modulo $27$ in Theorem~\ref{thm:B}, and let $S$ be the set of the $(x,y,z)\in\Z^3$ with $x+4y+10z\bmod27\in A$. The neighbours of a point with residue $v$ have the residues $v\pm1$, $v\pm4$ and $v\pm10$. In the cyclic arrangement
+\begin{equation}\label{eq:cycle}
+0,\ 1,\ 11,\ 7,\ 6,\ 16,\ 20,\ 19,\ 9,\ 13,\ 14,\ 4
+\end{equation}
+consecutive residues, the last and the first included, differ by $\pm1$, $\pm4$ or $\pm10$, and no other two residues of $A$ do; in particular $22$ and $25$ have no neighbour in $A$. So $S$ is a pseudosnake. The map $(x,y,z)\mapsto x+4y+10z$ takes each residue equally often, so $S$ has density $14/27$. The steps in \eqref{eq:cycle} are
+\[
++e_1,\ +e_3,\ -e_2,\ -e_1,\ +e_3,\ +e_2,\ -e_1,\ -e_3,\ +e_2,\ +e_1,\ -e_3,\ -e_2,
+\]
+where $e_1,e_2,e_3$ are the unit vectors, and their sum is $0$. So $S$ consists of induced cycles of length $12$ and of single points, two single points for every cycle (Figure~\ref{fig:27}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.3]
+\begin{scope}[shift={(0,0)}]
+\clip (-0.5,-0.5) rectangle (12.5,8.5);
+\foreach \x/\y in {-1/5,-1/7,0/0,1/3,1/8,2/1,3/4,3/6,5/2,5/7,6/0,7/3,7/5,8/8,9/1,9/6,11/2,11/4,12/7}{\draw[line width=0.8pt] (\x,\y)--(\x+1,\y);}
+\foreach \x/\y in {0/0,0/4,1/2,2/8,3/1,3/6,4/-1,4/3,4/8,5/1,6/7,7/0,7/5,8/2,8/7,9/0,10/6,11/-1,11/4,11/8,12/1,12/6}{\draw[line width=0.8pt] (\x,\y)--(\x,\y+1);}
+\foreach \x/\y in {0/0,0/1,0/4,0/5,0/7,1/0,1/2,1/3,1/8,2/1,2/3,2/8,3/1,3/2,3/4,3/6,3/7,4/0,4/3,4/4,4/6,4/8,5/1,5/2,5/7,6/0,6/2,6/7,6/8,7/0,7/1,7/3,7/5,7/6,8/2,8/3,8/5,8/7,8/8,9/0,9/1,9/6,9/8,10/1,10/6,10/7,11/0,11/2,11/4,11/5,11/8,12/1,12/2,12/4,12/6,12/7}{\fill (\x,\y) circle (0.27);}
+\foreach \x/\y in {1/6,2/5,5/5,6/4,9/4,10/3}{\filldraw[fill=white,line width=0.6pt] (\x,\y) circle (0.25);}
+\draw[black!50] (-0.5,-0.5) rectangle (12.5,8.5);
+\end{scope}
+\begin{scope}[shift={(14,0)}]
+\clip (-0.5,-0.5) rectangle (12.5,8.5);
+\foreach \x/\y in {-1/1,-1/6,1/2,1/4,2/7,3/0,3/5,4/8,5/1,5/3,6/6,7/4,8/7,9/0,9/2,10/5,11/3,12/6,12/8}{\draw[line width=0.8pt] (\x,\y)--(\x+1,\y);}
+\foreach \x/\y in {0/6,1/-1,1/4,1/8,2/1,2/6,3/-1,4/5,5/3,5/7,6/0,6/5,8/4,9/2,9/6,10/-1,10/4,12/3,12/8}{\draw[line width=0.8pt] (\x,\y)--(\x,\y+1);}
+\foreach \x/\y in {0/1,0/6,0/7,1/0,1/2,1/4,1/5,1/8,2/1,2/2,2/4,2/6,2/7,3/0,3/5,3/7,4/0,4/5,4/6,4/8,5/1,5/3,5/4,5/7,5/8,6/0,6/1,6/3,6/5,6/6,7/4,7/6,8/4,8/5,8/7,9/0,9/2,9/3,9/6,9/7,10/0,10/2,10/4,10/5,11/3,11/5,12/3,12/4,12/6,12/8}{\fill (\x,\y) circle (0.27);}
+\foreach \x/\y in {0/3,3/3,4/2,7/2,7/8,8/1,10/8,11/1,11/7,12/0}{\filldraw[fill=white,line width=0.6pt] (\x,\y) circle (0.25);}
+\draw[black!50] (-0.5,-0.5) rectangle (12.5,8.5);
+\end{scope}
+\begin{scope}[shift={(28,0)}]
+\clip (-0.5,-0.5) rectangle (12.5,8.5);
+\foreach \x/\y in {-1/0,-1/2,0/5,1/3,2/6,2/8,3/1,4/4,5/2,6/5,6/7,7/0,8/3,8/8,9/1,10/4,10/6,12/2,12/7}{\draw[line width=0.8pt] (\x,\y)--(\x+1,\y);}
+\foreach \x/\y in {0/-1,0/4,2/3,2/8,3/1,3/5,4/3,6/2,6/7,7/0,7/4,8/2,9/8,10/1,10/6,11/-1,11/3,11/8,12/1}{\draw[line width=0.8pt] (\x,\y)--(\x,\y+1);}
+\foreach \x/\y in {0/0,0/2,0/4,0/5,1/3,1/5,2/3,2/4,2/6,2/8,3/1,3/2,3/5,3/6,3/8,4/1,4/3,4/4,5/2,5/4,6/2,6/3,6/5,6/7,6/8,7/0,7/1,7/4,7/5,7/7,8/0,8/2,8/3,8/8,9/1,9/3,9/8,10/1,10/2,10/4,10/6,10/7,11/0,11/3,11/4,11/6,11/8,12/1,12/2,12/7}{\fill (\x,\y) circle (0.27);}
+\foreach \x/\y in {0/8,1/1,1/7,2/0,4/7,5/0,5/6,8/6,9/5,12/5}{\filldraw[fill=white,line width=0.6pt] (\x,\y) circle (0.25);}
+\draw[black!50] (-0.5,-0.5) rectangle (12.5,8.5);
+\end{scope}
+\begin{scope}[shift={(46.3,-0.9)},x={(2.7cm,-0.6cm)},y={(1.5cm,1.1cm)},z={(0cm,4.6cm)}]
+\foreach \z in {0,1,2}{\draw[black!30,line width=0.3pt] (-1,-1,\z)--(1,-1,\z)--(1,1,\z)--(-1,1,\z)--cycle (0,-1,\z)--(0,1,\z) (-1,0,\z)--(1,0,\z);}
+\draw[line width=1pt] (0,0,0)--(1,0,0)--(1,0,1)--(1,-1,1)--(0,-1,1)--(0,-1,2)--(0,0,2)--(-1,0,2)--(-1,0,1)--(-1,1,1)--(0,1,1)--(0,1,0)--cycle;
+\foreach \x/\y/\z in {0/0/0,1/0/0,1/0/1,1/-1/1,0/-1/1,0/-1/2,0/0/2,-1/0/2,-1/0/1,-1/1/1,0/1/1,0/1/0}{\fill (\x,\y,\z) circle (0.27cm);}
+\end{scope}
+\end{tikzpicture}
+\caption{The set of Theorem~\ref{thm:B} in the layers $z=0,1,2$ (from left to right, $0\le x\le12$, $0\le y\le8$). Discs are points on the $12$-cycles, with their neighbours in the same layer; circles are the points without a neighbour in the set. Every layer is a translate of the first one. Right: one of the $12$-cycles.}\label{fig:27}
+\end{figure}
+
+\subsection{The upper bound}
+
+We bound the density of a periodic pseudosnake by a function on the subsets of a finite window. Let $U=\{0,1,2,3\}^3$. The functions that we need are built from two others.
+
+\begin{itemize}
+\item $g$ assigns a rational number to every ordered pair of subsets of the square $\{0,1,2\}^2$. It is invariant under the eight symmetries of the square, applied to both subsets, and $g(Y,X)=-g(X,Y)$.
+\item $f$ assigns a rational number to every ordered pair of subsets of the rectangle $\{0,1,2\}\times\{0,1,2,3\}$. It is invariant under the four symmetries of the rectangle, applied to both subsets.
+\end{itemize}
+
+A \emph{subcube} is one of the eight translates $J$ of $\{0,1,2\}^3$ in $U$. For $S\subseteq U$, a subcube $J$ and one of its six faces, let $S_0$ and $S_1$ be the parts of $S$ in the layer of $J$ at this face and in the middle layer of $J$ parallel to it. Both are regarded as subsets of $\{0,1,2\}^2$. Put
+\[
+\psi_J(S)=\frac{|S\cap J|}{27}-\sum_{\text{faces of }J}g(S_0,S_1).
+\]
+A \emph{block} is given by one of the six faces of $U$ and by one of the four translates of a $3\times4$ or $4\times3$ rectangle in this face. Let $S_0,S_1,S_2$ be the parts of $S$ that lie over this rectangle in the first, second and third layer of $U$, counted from the face. For the block $\beta$ put $\varphi_\beta(S)=f(S_0,S_1)-f(S_1,S_2)$. There are $24$ blocks, and we define
+\begin{equation}\label{eq:Phi}
+\Phi(S)=\frac18\sum_J\psi_J(S)-\sum_\beta\varphi_\beta(S).
+\end{equation}
+
+\begin{lemma}\label{lem:mean}
+Let $S\subseteq\Z^3$ be periodic with density $\delta$. Then the mean of $\Phi((S+z)\cap U)$ over all $z\in\Z^3$ is $\delta$. So if $\Phi(S')\le c$ for all pseudosnakes $S'\subseteq U$, then $\Delta_3(2)\le c$.
+\end{lemma}
+\begin{proof}
+The mean of $|(S+z)\cap J|/27$ is $\delta$. Let $J$ be a subcube and let $S_0,S_1,S_2$ be the parts of $S+z$ in its three layers orthogonal to one axis. The two faces of $J$ orthogonal to this axis contribute $g(S_0,S_1)+g(S_2,S_1)$. The pair $(S_1,S_2)$ arises from $(S_0,S_1)$ if $z$ is changed by a unit vector, so $g(S_1,S_2)$ and $g(S_0,S_1)$ have the same mean. Hence $g(S_2,S_1)=-g(S_1,S_2)$ has the opposite mean, and the two contributions cancel. In the same way $f(S_0,S_1)$ and $f(S_1,S_2)$ have the same mean for every block. The second statement follows from Lemma~\ref{lem:density}, because $(S+z)\cap U$ is a pseudosnake if $S$ is one.
+\end{proof}
+
+\begin{proposition}[computed]\label{prop:cert}
+There are functions $g$ and $f$ as above such that $\Phi(S)\le14/27$ for every pseudosnake $S\subseteq U$. Their values are integer multiples of $1/4638564679680$. They are given explicitly, $g$ by its values on $4429$ and $f$ by its values on $11500$ pairs of sets, one pair for each orbit under the symmetries (for $g$, together with the exchange of the two sets), and they are $0$ on all other orbits.
+\end{proposition}
+
+The functions are part of the supplementary material. They were found by linear programming. For fixed $S$, $\Phi(S)$ is linear in the values of $g$ and $f$, so the smallest bound that this method can give is the value of a linear program. Section~\ref{sec:comp} explains how the inequality is verified for all $S$ in exact arithmetic.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+The lower bound was shown above. The upper bound follows from Proposition~\ref{prop:cert} and Lemma~\ref{lem:mean}. Let $S$ be a pseudosnake in the product of cycles of lengths $m_1,m_2,m_3\ge3$. Its preimage under the reduction of the coordinates modulo $m_1,m_2,m_3$ is a periodic pseudosnake of $\Z^3$ of the same density, because the six neighbours of a point have different images. So $|S|\le14m_1m_2m_3/27$. If $27$ divides $m_1$, $m_2$ and $m_3$, then the set of Theorem~\ref{thm:B} is periodic with period $m_i$ in the $i$-th coordinate, so its image has $14m_1m_2m_3/27$ vertices.
+\end{proof}
+
+\begin{remark}\label{rem:35}
+A smaller window gives a weaker bound that is easier to verify. With the window $\{0,1,2\}^3$, the function $\psi_J$ of this one subcube and a suitable function $g$, the largest value over the $12\,008\,891$ pseudosnakes of the window is exactly $35/67=0.52238\ldots$. So $\Delta_3(2)\le35/67$, which already improves the bound $36/67$ of \cite{MPR02}. This statement, too, is verified by computer in exact arithmetic, by listing all these pseudosnakes.
+\end{remark}
+
+\section{Computations and formalization}\label{sec:comp}
+
+\paragraph{The certificate for $14/27$.} All computations for Proposition~\ref{prop:cert} are done with $64$-bit integers, after multiplication by a common denominator. The pseudosnakes $S\subseteq U$ are too many for a complete list; the part of $U$ with $z\le2$ and $x,y\le2$ is a subcube with $12\,008\,891$ pseudosnakes, and a $3\times3\times4$ box has $2\,173\,093\,805$. Two programs with different searches verify the inequality. Both use the following identity. Each of the twelve $3\times3\times4$ boxes in $U$, in any of the three orientations, is the union of two neighbouring subcubes $J,J'$, and exactly two blocks $\beta,\beta'$ have this box as the union of their three layers. Put
+\[
+\chi(S)=\tfrac12(\psi_J(S)+\psi_{J'}(S))-12(\varphi_\beta(S)+\varphi_{\beta'}(S)),
+\]
+which depends only on the part of $S$ in the box. Every subcube is in three of the boxes and every block belongs to one, so $\Phi(S)$ is the mean of the twelve values $\chi$. The $48$ symmetries of $U$ preserve $\Phi$ and permute the boxes.
+
+The first program looks for a set $S$ with $\Phi(S)>14/27$ and finds none. If $\Phi(S)\ge14/27$, then the largest of the twelve values is at least $14/27$. By symmetry it may be assumed to occur at a fixed box, with $\psi_J(S)\ge\psi_{J'}(S)$ for a fixed order of its two subcubes. The program goes through all pseudosnakes of this box with a value of at least $14/27$. Then it adds the cells of the other six subcubes, one subcube after the other, in all possible ways. A branch is cut only if a value greater than the assumed largest one occurs, or if the known values are already so small that the mean of all twelve is below $14/27$.
+
+The second program uses nested means. If $\Phi(S)\ge14/27$, then up to symmetry the four boxes whose long side is parallel to the $z$-axis have a mean value of at least $14/27$. These boxes form two pairs, each of which fills a $3\times4\times4$ slab. So one of the two slabs has a mean of at least $14/27$, and in it each of the two boxes has a value of at least $28/27$ minus the largest value of $\chi$. The program lists all pseudosnakes of a box with this property ($7\,737\,990$) and all pseudosnakes of a slab with a mean of at least $14/27$ ($222\,163$), and tries $2\,348\,293\,888$ sets of cells in the fourth layer. For the $4476$ pseudosnakes of $U$ found in this way whose four boxes have a mean of at least $14/27$, $\Phi$ is computed from its definition \eqref{eq:Phi}. No value exceeds $14/27$.
+
+The two programs share the certificate and the identity above, but no code. As a control, each was also run on a certificate with one changed value, and each found a violation.
+
+\paragraph{The sixty systems.} In the systems of Proposition~\ref{prop:sixty} there is a variable with values $0$ and $1$ for every cell of the cubes $Q_d$, $|d|^2\le\rho$. The conditions are that a cell of $P$ and three of its neighbours are never all in $P$, that $P\cap Q_0$ is the given nine-set, and that each of the other cubes holds at least $8$ cells of $P$. Two programs decided all $60$ systems. The first uses these linear inequalities and the constraint programming solver CP-SAT of OR-Tools 9.15 \cite{ORT}. The second translates the conditions on the cubes into propositional clauses and uses the satisfiability solver CaDiCaL 1.5.3 \cite{CAD}. Both report that none of the systems has a solution. We have the answers of the two solvers, but no proof logs that could be checked independently, so Propositions~\ref{prop:sixty}, \ref{prop:five} and~\ref{prop:contrast}(b) depend on the correctness of the solvers. For each of the five leapers some of the systems have solutions if $\rho$ is replaced by a suitable smaller number, so the programs can find solutions.
+
+\paragraph{Verification of the parts proved by hand.} The proofs of all statements other than those above and Remark~\ref{rem:35} do not depend on a computer. Short programs in the supplementary material confirm the finite facts used in them: Lemma~\ref{lem:nine} by an enumeration of the $65\,536$ subsets of the $4$-cube, every entry of Table~\ref{tab:rows} and the case distinction in Lemma~\ref{lem:AB}, the residues in Section~\ref{sec:three}, and the degrees and densities of the sets in Theorem~\ref{thm:A} for small $p$ and $q$ over full periods, among them the two sets of Example~\ref{ex:45}.
+
+\paragraph{Formalization.} The supplementary material contains Lean~4 proofs, with Mathlib, of the following statements: Lemma~\ref{lem:nine} and the number $48$ of the nine-sets (\texttt{nine\_sets}, \texttt{nine\_structure}, \texttt{nine\_sets\_count}); Lemma~\ref{lem:sides} (\texttt{sides\_lemma}); Theorem~\ref{thm:A}(a) and the $(4,5)$-leaper of Example~\ref{ex:45} (\texttt{leaper\_ge4}, \texttt{leaper45}); the lower bound in Theorem~\ref{thm:B} (\texttt{residues27}, \texttt{delta3\_lower}); every entry of Table~\ref{tab:rows}, Lemma~\ref{lem:AB} and Theorem~\ref{thm:D} (\texttt{knight\_rows}, \texttt{knight\_receives}, \texttt{knight\_bound}). The lower bounds are stated for the explicit sets and for large finite boxes, not for the limits $\tau(L)$ and $\Delta_3(2)$. The finite steps of Lemmas~\ref{lem:nine} and~\ref{lem:AB} are evaluated by the kernel of Lean instead of the case distinctions in the text. The upper bound $14/27$, Theorem~\ref{thm:A}(b), Theorem~\ref{thm:C} and the results of Section~\ref{sec:five} are not formalized.
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}\label{q:zebra}
+What is $\tau(L)$ for the six leapers $(1,4)$, $(1,6)$, $(2,3)$, $(2,5)$, $(2,7)$ and $(3,4)$? In particular, is $\tau(L)=1/2$ for the zebra, the $(2,3)$-leaper?
+\end{question}
+
+For the zebra we know $1/2\le\tau(L)\le1811/3595$. By Proposition~\ref{prop:contrast}(b), a pseudosnake of the zebra with density above $1/2$ cannot be of the kind constructed here. Every cube with $9$ cells has a cube with at most $7$ cells at a distance of at most $\sqrt{52}$ between the centres. To prove $\tau(L)=1/2$ by the method of Section~\ref{sec:knight}, one would need a rule by which every cube receives at most its deficit; Proposition~\ref{prop:five} rests on a rule with the factor $55$. For the $(2,7)$-leaper we know only $\tau(L)\le66/131$, and we have no analogue of Proposition~\ref{prop:sixty}.
+
+\begin{question}
+What is the exact value of $\Delta_4(2)$? By Theorem~\ref{thm:C} it is the limit of $\tau(L)$ as $q\to\infty$, and it lies between $0.50173$ and $0.50382$.
+\end{question}
+
+\begin{question}
+Is the set in Theorem~\ref{thm:B} the only periodic pseudosnake of density $14/27$ in $\Z^3$, up to the symmetries of $\Z^3$? Is there a proof of $\Delta_3(2)\le14/27$ that can be checked without a computer?
+\end{question}
+
+\section*{Acknowledgements}
+Bal\'azs Pej\'o was supported by the J\'anos Bolyai Research Scholarship of the Hungarian Academy of Sciences (BO/00148/26).
+
+\section*{Declaration of generative AI use}
+Bal\'azs Pej\'o, working with Claude Opus, found the results of this paper. Claude Opus wrote the arguments, the programs and the text, and Claude Fable and Claude Mythos checked them. The author takes full responsibility for the content of the published article.
+
+\section*{Data availability statement}
+The supplementary material, in the folder \texttt{densities} of \url{https://github.com/pidzso/ct90}, contains the functions $g$ and $f$ of Proposition~\ref{prop:cert} and the function $g$ of Remark~\ref{rem:35} with the programs that verify them, the two programs for the systems of Proposition~\ref{prop:sixty}, the sets of Example~\ref{ex:45} and of Theorem~\ref{thm:B}, the programs that confirm the finite facts of the proofs by hand, controls that must fail, and the Lean~4 formalization described in Section~\ref{sec:comp}.
+
+{\small\begin{thebibliography}{99}
+
+\bibitem{Bel23} N. Beluhov, Snake paths in king and knight graphs, \emph{Enumer. Combin. Appl.} 3 (2023), Article S2R16. \url{https://doi.org/10.54550/ECA2023V3S2R16}. Numbering as in arXiv:2301.01152v3.
+
+\bibitem{CAD} A. Biere et al., CaDiCaL, a SAT solver, software repository. \url{https://github.com/arminbiere/cadical}
+
+\bibitem{CFGS88} F. R. K. Chung, Z. F\"uredi, R. L. Graham, P. Seymour, On induced subgraphs of the cube, \emph{J. Combin. Theory Ser. A} 49 (1988) 180--187. \url{https://doi.org/10.1016/0097-3165(88)90034-9}
+
+\bibitem{DK67} L. Danzer, V. Klee, Lengths of snakes in boxes, \emph{J. Combin. Theory} 2 (1967) 258--265. \url{https://doi.org/10.1016/S0021-9800(67)80026-7}
+
+\bibitem{Ele10} G. Elek, Parameter testing in bounded degree graphs of subexponential growth, \emph{Random Structures Algorithms} 37 (2010) 248--270. \url{https://doi.org/10.1002/rsa.20308}
+
+\bibitem{Elk98} N. D. Elkies, The still-Life density problem and its generalizations, in: P. Engel, H. Syta (eds.), \emph{Vorono\"{\i}'s Impact on Modern Science, Book~I}, Institute of Mathematics, Kyiv, 1998, 228--253. arXiv:math/9905194. Numbering as in the arXiv version.
+
+\bibitem{ORT} Google, OR-Tools, software repository. \url{https://github.com/google/or-tools}
+
+\bibitem{HWX26} Z.-M. Hong, Z.-Y. Wu, Z.-J. Xia, Graph sensitivity of Cartesian products with matched bridges, preprint, 2026. arXiv:2610.09483.
+
+\bibitem{Hua19} H. Huang, Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture, \emph{Ann. of Math.} 190 (2019) 949--955. \url{https://doi.org/10.4007/annals.2019.190.3.6}
+
+\bibitem{Knu94} D. E. Knuth, Leaper graphs, \emph{Math. Gazette} 78 (1994) 274--297. \url{https://doi.org/10.2307/3620202}
+
+\bibitem{MPR02} M. Matamala, E. Prisner, I. Rapaport, $k$-pseudosnakes in large grids, in: \emph{LATIN 2002: Theoretical Informatics}, Lecture Notes in Comput. Sci. 2286, Springer, 2002, 224--235. \url{https://doi.org/10.1007/3-540-45995-2_23}. Numbering as in the authors' version of September 2001, \url{https://www.dim.uchile.cl/~rapaport/snake.pdf}.
+
+\bibitem{NS13} I. Newman, C. Sohler, Every property of hyperfinite graphs is testable, \emph{SIAM J. Comput.} 42 (2013) 1095--1112. \url{https://doi.org/10.1137/120890946}
+
+\bibitem{PejB} B. Pej\'o, Low-degree sets slightly larger than half of the hypercube, companion manuscript, 2026. \url{https://github.com/pidzso/ct90}, folder \texttt{hypercube}
+
+\bibitem{PT20} A. Potechin, H. Y. Tsang, A conjecture on induced subgraphs of Cayley graphs, preprint, 2020. arXiv:2003.13166.
+
+\end{thebibliography}}
+
+\end{document}
