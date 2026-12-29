@@ -1,16 +1,17 @@
 # Lean files: sets of maximum degree two in grids and in leaper graphs
 
-Sets of maximum degree two in grids and in leaper graphs: the set of density 14/27 in the grid Z^3, a set of density above one half for every skew free (p,q)-leaper with p >= 4, the pseudosnakes of the 4-cube with nine vertices, and the bound (M+6)(N+6)/2 for the knight on the M x N board.
+Sets of maximum degree two in grids and in leaper graphs: the set of density 14/27 in the grid Z^3, a set of density above one half for every skew free (p,q)-leaper with p >= 4, the pseudosnakes of the 4-cube with nine vertices, the bound (M+6)(N+6)/2 for the knight on the M x N board, the set of density 289/576 in the grid Z^4, and the arithmetic of the upper bounds in dimension four.
 
 ## Files
 
 - `Grid3.lean`: the 14 residues modulo 27 and the set of density 14/27.
 - `Leaper.lean`: the exchange of the two colours on a set C; the sets for the leapers with p >= 4, with the (4,5)-leaper as an example.
 - `Knight.lean`: the nine-sets of the 4-cube, the table of the rule for the knight, and the bound on every board. Written by `gen/knight.py` from the template `gen/Knight.in` and from the table in the source of the paper.
+- `Four.lean`: the arithmetic of Lemma 4.2 and of Table 3; the kernel of the map from Z^4 to the plane of a leaper; the set of density 289/576 in Z^4; the set of Proposition 6.5.
 - `gen/knight.py`, `gen/Knight.in`: generator and template of `Knight.lean`.
 - `gen/mutate.py`: the mutation tests.
 
-Each Lean file imports Mathlib only and compiles on its own. The definitions `MaxDeg`, `grid`, `leaper`, `box` and `HasDensity` have the same text wherever they occur.
+Each Lean file imports Mathlib only and compiles on its own. `MaxDeg`, `grid`, `leaper`, `box`, `HasDensity`, `exchange` and `paritySign` have the same definition wherever they occur. `Four.lean` repeats the lemmas on periodic sets of `Grid3.lean` and the exchange lemma of `Leaper.lean` word for word.
 
 The column Paper names the statement of the paper.
 
@@ -26,6 +27,8 @@ The column Paper names the statement of the paper.
 - `nineW h t`: W without -h, t, -t and the four neighbours of h. `nineSet h t` is the same in the 4-cube.
 - `Row`, `table`, `placements`: a row of the printed table, with the centre a of the sending cube, h, t, and the four lists of cells; an entry (c, d) of the third list is the printed c <- d. `placements` are the twelve rows and their quarter turns.
 - `Sends P a b`, "the cube with the centre a sends to the cube with the centre b": for one of the 48 placements the part of P in the cube of a is the nine-set of the placement, and b lies relative to a as in the placement.
+- `boxes`: the cells (a,b) of the plane with |a - (4i+5j)| <= 1 and |b - (4i-j)| <= 1 for some integers i, j; these are the 3 x 3 squares around the points of the lattice of Proposition 3.3. `C576` is the set of the points x of Z^4 for which (x_1, x_3) or (x_2, x_4) is in `boxes`, and `S576` is `exchange paritySign C576`. In the Lean text the four coordinates are numbered 0, 1, 2, 3.
+- `Cone`: the points of Z^4 for which (x_1, x_3) or (x_2, x_4) has no negative coordinate; `Sone` is `exchange paritySign Cone`. `ucube z` is the unit cube z + {0,1}^4.
 
 ## Grid3.lean
 
@@ -63,19 +66,51 @@ The set `leaperSet p q` is written down in the plane, without the map from Z^4. 
 
 The structure of the proof is that of the paper; the finite steps are evaluated by the kernel instead of the case distinctions of the text. `search_eq` is a search through the subsets of the 16 points, from the highest label to the lowest; it leaves out a branch if fewer than eight points are possible or if a point has three neighbours, and `search_sound` proves that nothing is lost. For every pseudosnake with eight or nine points it checks that it has eight points or is one of the 48 nine-sets, and that no placement allows it in the receiving cube. `masks_pairs` goes through the pairs and triples of placements. The labels of the vertices of the 4-cube and of the cells of W are chosen so that two points are neighbours exactly if their labels differ in one bit.
 
+## Four.lean
+
+| Lean name | Paper | Meaning |
+|---|---|---|
+| `lambda_bound` | Lemma 4.2, first statement | for real numbers with 16 d - 8 = v - e and d >= (33/4) v - e: if L >= 1 and v <= L e, then d <= (66 L - 8)/(131 L - 15) |
+| `lambda_bound_all` | Lemma 4.2, second statement | with the same two relations and e >= 0: d <= 66/131 |
+| `lambda_value` | Proposition 6.2, last sentences of the proof | for 1 <= L < L': (66 L - 8)/(131 L - 15) is smaller than 66/131 and smaller than the value at L' |
+| `table3_values` | Table 3 | the integer parts of 441/8, 853/8, 1577/8, 2257/8, 6761/8 are 55, 106, 197, 282, 845; the value (66 L - 8)/(131 L - 15) for these L is 1811/3595, 6988/13871, 6497/12896, 18604/36927, 27881/55340; each is smaller than 66/131 |
+| `table3_bounds` | Proposition 6.2, the arithmetic | from the two relations and v <= L e for these five L: d is at most the value of the table |
+| `leaper_kernel` | Section 2.2, equation (1) | for coprime non-zero p, q with p + q odd: x_1 (p,q) + x_2 (q,p) + x_3 (-p,q) + x_4 (-q,p) = 0 exactly if x = i (q,-p,-q,p) + j (p,-q,p,-q) for integers i, j |
+| `leaper_onto` | Section 2.2 | for coprime p, q with p + q odd every cell is x_1 (p,q) + x_2 (q,p) + x_3 (-p,q) + x_4 (-q,p) for some integers x_1, ..., x_4 |
+| `mem_boxes` | Proposition 3.3, the lattice | (a,b) is in `boxes` exactly if a + 5b has one of the residues 0, 1, 4, 5, 6, 18, 19, 20, 23 modulo 24 |
+| `steps8_check` | Lemma 3.2 for this lattice, and the condition of Lemma 3.1 | for all pairs of residues: of the eight steps to the neighbours in Z^4 at most two lead to the other side of `C576` |
+| `delta4_lower` | Proposition 3.3; Theorem C(a), lower bound | the set `S576` has maximum degree at most 2 and density 289/576 = 1/2 + 1/24^2; every box with side 24 holds 289 * 576 of its 24^4 points |
+| `delta4_lower_boxes` | Proposition 3.3; Theorem C(a), lower bound | for every e > 0 and all large T the box [0,T)^4 has a subset of maximum degree at most 2 with at least (289/576 - e) T^4 points |
+| `ucube_check` | Proposition 6.5, the count | the sums over the unit cube at the origin for the 81 vectors with entries -2, -1, 0, evaluated by the kernel |
+| `single_cube` | Proposition 6.5 | the set `Sone` has maximum degree at most 2; it has 9 points in the unit cube (-1,-1,-1,-1) + {0,1}^4 and 8 points in every other unit cube |
+
+In `lambda_bound`, `lambda_bound_all` and `table3_bounds` the letters d, v, e stand for the density of a periodic pseudosnake of Z^4, the density of the unit cubes with nine points and the mean deficit. The set `S576` is the set S(C) of the proof of Proposition 3.3: `mem_boxes` turns the boxes into residues, the kernel checks the condition of the exchange lemma on the 576 pairs of residues (`steps8_check`), and the number of points in a period follows from the sums of the signs over a period of the plane, which are 0 for all cells and -24 for the cells outside the boxes (`F_sums`). The proof of `single_cube` replaces each coordinate of z by -2, -1 or 0, which does not change which points of the unit cube lie in C.
+
 ## Hypotheses that stand for unformalized steps
 
-None. All hypotheses of the theorems belong to the statements.
+In `Grid3.lean`, `Leaper.lean` and `Knight.lean`: none; all hypotheses of the theorems belong to the statements.
+
+In `Four.lean`, three theorems have hypotheses that are results of the paper and are not proved in Lean:
+
+- `h1`, the equation 16 d - 8 = v - e, which is equation (2) of Section 4.1, in `lambda_bound`, `lambda_bound_all`, `table3_bounds`;
+- `h2`, the inequality d >= (33/4) v - e, which is Lemma 4.1(d), in the same three theorems;
+- the inequality v <= L e in `lambda_bound` and `table3_bounds`; in Proposition 6.2 it comes from Proposition 6.1, which is computed, and from Lemma 6.3.
+
+So these theorems are the arithmetic of Lemma 4.2 and of Proposition 6.2 and no more. `lambda_bound_all` also assumes e >= 0, which holds because e is a mean of non-negative numbers; without it the conclusion is false (v = 0, e = -8/15, d = 8/15).
 
 ## Not formalized
 
-- The upper bound 14/27 in Theorem B, which rests on the certificate.
+- The upper bound 14/27 in Theorem B, which rests on the certificate; the statement of Theorem B on products of three cycles; that the set of Theorem B consists of cycles of length 12 and single points.
 - Theorem A(b) and the set for the (1,8)-leaper in Example 3.4.
-- That the limit defining the largest density exists and is the supremum over the periodic sets (Lemma 2.1); the existence of the mean m for periodic C (in `sides_lemma` the mean is a hypothesis of the second statement, as in the paper it is a value).
-- The lower bound 1/2 for the knight, Theorem C with the bounds in dimension four, the transfer between Z^k and its quotients (Proposition 4.4), Proposition 4.5, and the five leapers of Section 6.
+- That the limit defining the largest density exists and is the supremum over the periodic sets (Lemma 2.1); the existence of the mean m for periodic C (in `sides_lemma` the mean is a hypothesis of the second statement, as in the paper it is a value). So the theorems on the sets of density 14/27, 289/576 and 1/2 + 1/(4p^2q^2) are stated for the sets and for large finite boxes, not for the limits.
+- Lemma 3.2 in its general form; the files check the condition on the boxes for the sets they use.
+- The upper bound 66/131 in Theorem C(a): equation (2) and Lemma 4.1 are not formalized, only the arithmetic of Lemma 4.2 that follows from them.
+- Theorem C(b), Lemma 4.3, the transfer between Z^k and its quotients (Proposition 4.4), Proposition 4.5 and Remark 4.6.
+- The lower bound 1/2 for the knight.
+- Section 6 except Proposition 6.5 and the arithmetic of Table 3: Proposition 6.1 (computed), Lemma 6.3, Proposition 6.4, and the numbers |Omega| of Table 3.
 
 ## Versions and how to check
 
-Lean 4.36.0, Mathlib commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Copy the three `.lean` files into a folder `R/densities` of a Lake project with these versions. From the root of that project run `lake env lean R/densities/Grid3.lean`, and the same for `Leaper.lean` and `Knight.lean`. Each must end with exit status 0 and print nothing but one line for each `#print axioms` at its end, with axioms among propext, Classical.choice, Quot.sound. Run times on a laptop at low priority: about 50 seconds for `Grid3.lean`, 45 seconds for `Leaper.lean` and 85 seconds for `Knight.lean`, which needs about 4 GB of memory. No file contains `sorry`, `admit`, `native_decide`, `unsafe`, `implemented_by`, `extern` or `opaque`, and `axiom` occurs only in the commands `#print axioms`.
+Lean 4.36.0, Mathlib commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Copy the four `.lean` files into a folder `R/densities` of a Lake project with these versions. From the root of that project run `lake env lean R/densities/Grid3.lean`, and the same for `Leaper.lean`, `Knight.lean` and `Four.lean`. Each must end with exit status 0 and print nothing but one line for each `#print axioms` at its end, with axioms among propext, Classical.choice, Quot.sound. Run times on a laptop at low priority: about 50 seconds for `Grid3.lean`, 45 seconds for `Leaper.lean` and 85 seconds for `Knight.lean`, which needs about 4 GB of memory; `Four.lean` takes about as long as `Leaper.lean`. No file contains `sorry`, `admit`, `native_decide`, `unsafe`, `implemented_by`, `extern` or `opaque`, and `axiom` occurs only in the commands `#print axioms`.
 
-To write `Knight.lean` again from the table, run in this folder: `python gen/knight.py ../ct90-densities.tex gen/Knight.in Knight.lean`; the program checks every entry in integer arithmetic before it writes. The mutation tests: `python gen/mutate.py <folder>` writes five changed copies into the existing folder `<folder>`: one residue changed in `Grid3.lean`; the box condition weakened to 3 and one more cell per period in `Leaper.lean`; one entry of row 1 and the sending centre of row 2 changed in `Knight.lean`. None of them may compile.
+To write `Knight.lean` again from the table, run in this folder: `python gen/knight.py ../ct90-densities.tex gen/Knight.in Knight.lean`; the program checks every entry in integer arithmetic before it writes. The mutation tests: `python gen/mutate.py <folder>` writes eight changed copies into the existing folder `<folder>`: one residue changed in `Grid3.lean`; the box condition weakened to 3 and one more cell per period in `Leaper.lean`; one entry of row 1, the sending centre of row 2 and the bound (M+5)(N+6) in place of (M+6)(N+6) in `Knight.lean`; one residue of the boxes changed and the coefficient 33/4 weakened to 32/4 in `Four.lean`. None of them may compile.

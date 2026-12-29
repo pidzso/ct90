@@ -16,6 +16,7 @@ package main
 import (
 	"bufio"
 	"fmt"
+	"io"
 	"math/bits"
 	"os"
 	"sort"
@@ -38,7 +39,9 @@ func main() {
 	}
 	rd := bufio.NewReader(fl)
 	var D, p, q int64
-	fmt.Fscan(rd, &D, &p, &q)
+	if c, _ := fmt.Fscan(rd, &D, &p, &q); c != 3 || D <= 0 || q <= 0 {
+		panic("malformed first line of the certificate")
+	}
 	if 54*D*p%q != 0 {
 		panic("D not divisible")
 	}
@@ -93,8 +96,12 @@ func main() {
 		var ty string
 		var a, b int
 		var n int64
-		if c, _ := fmt.Fscan(rd, &ty, &a, &b, &n); c != 4 {
+		c, err := fmt.Fscan(rd, &ty, &a, &b, &n)
+		if c == 0 && err == io.EOF {
 			break
+		}
+		if c != 4 || (ty != "g" && ty != "f") || a < 0 || b < 0 || (ty == "g" && (a > 511 || b > 511)) || a > 4095 || b > 4095 {
+			panic("malformed line in the certificate")
 		}
 		if ty == "g" {
 			ng++

@@ -22,6 +22,7 @@ import (
 	"math/bits"
 	"os"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -46,7 +47,9 @@ func load(fn string, da, db int, dn int64) {
 	}
 	sc := bufio.NewScanner(h)
 	sc.Scan()
-	fmt.Sscan(sc.Text(), &D, &num, &den)
+	if c, _ := fmt.Sscan(sc.Text(), &D, &num, &den); c != 3 || D <= 0 || den <= 0 {
+		panic("malformed first line of the certificate")
+	}
 	var s9, s12 [][]int
 	for t := 0; t < 2; t++ {
 		for u := 0; u < 2; u++ {
@@ -98,11 +101,15 @@ func load(fn string, da, db int, dn int64) {
 		if len(t) == 0 {
 			continue
 		}
-		var a, b int
-		var v int64
-		fmt.Sscan(t[1], &a)
-		fmt.Sscan(t[2], &b)
-		fmt.Sscan(t[3], &v)
+		if len(t) != 4 || (t[0] != "g" && t[0] != "f") {
+			panic("malformed line in the certificate")
+		}
+		a, e1 := strconv.Atoi(t[1])
+		b, e2 := strconv.Atoi(t[2])
+		v, e3 := strconv.ParseInt(t[3], 10, 64)
+		if e1 != nil || e2 != nil || e3 != nil || a < 0 || b < 0 || (t[0] == "g" && (a > 511 || b > 511)) || a > 4095 || b > 4095 {
+			panic("malformed line in the certificate")
+		}
 		if t[0] == "g" {
 			if dn != 0 && a == da && b == db {
 				v += dn

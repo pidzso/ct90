@@ -1,9 +1,10 @@
 """The sets pi(S(C)) of the proof of Theorem A, built from the construction in the text and checked on a full period.
 
 For some small p, q the program builds the set of part (a) (p >= 4, period 2pq in both directions) or of part (b) (q >= 8, period
-6(p^2+q^2)) and checks: the density is the one of Theorem A; every cell of the set has at most two neighbours in it; every cube of the
-leaper holds 8 or 9 cells (Proposition 6.4(a)), and the cubes with 9 cells have density 16(density - 1/2). The sets for the (4,5)- and
-the (1,8)-leaper (Example 3.4) are compared with the files in the folder sets.
+6(p^2+q^2)) and checks: the set is invariant under the translations by the period; the density is the one of Theorem A; every cell
+of the set has at most two neighbours in it; every cube of the leaper holds 8 or 9 cells (Proposition 6.4(a)), and the cubes with
+9 cells have density 16(density - 1/2). The sets for the (4,5)- and the (1,8)-leaper (Example 3.4) are compared with the files in
+the folder sets, on all cells of a period.
 
 usage: python leaper_sets.py            the checks
        python leaper_sets.py control    the same constructions outside their range; must end with FAIL
@@ -51,11 +52,11 @@ def boxes(m, centres):
     return b
 
 
-def build(p, q, part, shift=0):
-    """the set as an array over one period, entry [x, y] for the cell (x, y); shift moves the boxes of part (b)"""
+def build(p, q, part, shift=0, origin=(0, 0)):
+    """the set as an array over one period, entry [x, y] for the cell origin + (x, y); shift moves the boxes of part (b)"""
     e, f = preimages(p, q)
     m = 2 * p * q if part == "a" else 6 * (p * p + q * q)
-    cx, cy = np.meshgrid(np.arange(m), np.arange(m), indexing="ij")
+    cx, cy = np.meshgrid(origin[0] + np.arange(m), origin[1] + np.arange(m), indexing="ij")
     x = [cx * e[i] + cy * f[i] for i in range(4)]
     even = (x[0] + x[1] + x[2] + x[3]) % 2 == 0
     if part == "a":
@@ -84,22 +85,26 @@ def build(p, q, part, shift=0):
 def check(p, q, part, shift=0):
     s = build(p, q, part, shift)
     m = len(s)
+    periodic = all(bool((build(p, q, part, shift, origin) == s).all()) for origin in ((m, 0), (0, m)))  # m is a period
     degree = sum(np.roll(s, d, (0, 1)).astype(np.int16) for d in moves(p, q))
     cubes = sum(np.roll(s, (-a, -b), (0, 1)).astype(np.int16) for a, b in cube(p, q))
     want = Fraction(1, 2) + (Fraction(1, 4 * p * p * q * q) if part == "a" else Fraction(1, 36 * (p * p + q * q)))
     size, top = int(s.sum()), int(degree[s].max())
     count = {int(k): int((cubes == k).sum()) for k in np.unique(cubes)}
-    good = (Fraction(size, m * m) == want and top <= 2 and set(count) == {8, 9}
+    good = (periodic and Fraction(size, m * m) == want and top <= 2 and set(count) == {8, 9}
             and Fraction(count[9], m * m) == 16 * (want - Fraction(1, 2)))
     print("part (%s), leaper (%d,%d): period %d, cells %d, density %s, wanted %s, maximum degree %d, cubes by number of cells %s: %s"
           % (part, p, q, m, size, Fraction(size, m * m), want, top, count, "ok" if good else "WRONG"), flush=True)
     return good, s, cubes
 
 
-def stored(name):
-    """the cells of a file of the folder sets: row y, column x"""
-    rows = open("sets/" + name).read().split()[5:]
-    return np.array([[c == "1" for c in r] for r in rows]).T
+def stored(name, m):
+    """the set of a file of the folder sets on the cells [0,m) x [0,m): the file has the line "N M s" and M rows of N characters,
+    row y, column x, and the set is invariant under the translations (N,0) and (s,M)"""
+    data = open("sets/" + name).read().split()
+    n, height, shift = map(int, data[2:5])
+    rows = data[5:]
+    return np.array([[rows[y % height][(x - (y // height) * shift) % n] == "1" for y in range(m)] for x in range(m)])
 
 
 if __name__ == "__main__":
@@ -114,8 +119,8 @@ if __name__ == "__main__":
             good, s, cubes = check(p, q, part)
             ok &= good
             if (p, q) in ((4, 5), (1, 8)):
-                t = stored("leaper_%d_%d.txt" % (p, q))
-                same = bool((s[:, :t.shape[1]] == t).all())
+                t = stored("leaper_%d_%d.txt" % (p, q), len(s))
+                same = bool((s == t).all())
                 ok &= same
                 print("  equal to the stored set:", same)
             if (p, q) == (4, 5):

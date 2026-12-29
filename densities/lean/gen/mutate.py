@@ -16,6 +16,12 @@ MUT = [
     ("Knight.lean", "MutKnight1.lean", "((1, 1), (3, 0))", "((1, 1), (1, 0))"),
     # row 2: another sending centre
     ("Knight.lean", "MutKnight2.lean", "{ a := (2, 0), h := (3, 0), t := (0, 1)", "{ a := (1, 0), h := (3, 0), t := (0, 1)"),
+    # the bound of the knight with M + 5 in place of M + 6
+    ("Knight.lean", "MutKnight3.lean", "    2 * P.card \u2264 (M + 6) * (N + 6) := by", "    2 * P.card \u2264 (M + 5) * (N + 6) := by"),
+    # one residue of the boxes changed: 23 becomes 22
+    ("Four.lean", "MutFour1.lean", "{0, 1, 4, 5, 6, 18, 19, 20, 23}", "{0, 1, 4, 5, 6, 18, 19, 20, 22}"),
+    # the condition 1 <= lambda weakened to 0 <= lambda in the first bound for the density
+    ("Four.lean", "MutFour2.lean", "(hl : 1 \u2264 lam) (h3 : \u03bd \u2264 lam * \u03b5)", "(hl : 0 \u2264 lam) (h3 : \u03bd \u2264 lam * \u03b5)"),
 ]
 for src, dst, old, new in MUT:
     text = open(os.path.join(here, src), encoding="utf-8").read()

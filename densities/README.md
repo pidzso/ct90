@@ -8,7 +8,7 @@ Requirements: Python 3 (the runs below used 3.14.11) with NumPy 2.5.5 for `leape
 
 | Statement | What is checked | Command | Expected output | Run time |
 |---|---|---|---|---|
-| Theorem A, Example 3.4, Proposition 6.4(a) for (4,5), (4,7), (5,6), (5,8), (6,7) by part (a) and (1,8), (2,9), (3,8), (5,8), (1,10), (7,8) by part (b) | the set is built as in the proof; density, maximum degree and the number of cells in every cube, over a full period | `python leaper_sets.py` | `cells 801, density 801/1600`; `density 1171/2340`; for every leaper `maximum degree 2` and cubes with 8 or 9 cells only; twice `equal to the stored set: True`; `PASS` | 6 s |
+| Theorem A, Example 3.4, Proposition 6.4(a) for (4,5), (4,7), (5,6), (5,8), (6,7) by part (a) and (1,8), (2,9), (3,8), (5,8), (1,10), (7,8) by part (b) | the set is built as in the proof; that it has the stated period, and density, maximum degree and the number of cells in every cube, over a full period; the sets of (4,5) and (1,8) are compared with the stored ones on all cells of a period | `python leaper_sets.py` | `cells 801, density 801/1600`; `density 1171/2340`; for every leaper `maximum degree 2` and cubes with 8 or 9 cells only; twice `equal to the stored set: True`; `PASS` | 6 s |
 | control: the construction outside its range | part (a) for (3,4) and (2,7), where p < 4, and part (b) with the boxes moved to the edge of the strip | `python leaper_sets.py control` | three times `maximum degree 4` and `WRONG`; `FAIL` | 1 s |
 | Example 3.4, Figure 3, and the lower bound in Theorem B | the three sets in the folder `sets`, read from the files only; Figure 3 is read from the source of the paper | `python stored_sets.py` | `801 of 1600 cells`; `Figure 3 shows 801 cells, equal to the stored set: True`; `1171 of 2340 cells`; `density 14/27, maximum degree 2`; `residues without a neighbour: 22 25`; `cycle through 0: 0 1 11 7 6 16 20 19 9 13 14 4 ; sum of its 12 steps: 0 0 0`; `PASS` | 1 s |
 | control: one cell or residue added to every set | the same | `python stored_sets.py control` | maximum degrees 8, 6, 5, each `WRONG`; `FAIL` | 1 s |
@@ -33,7 +33,7 @@ Format of the certificates. The first line is `D p q`: all values have the denom
 - `g a b n` means g(X,Y) = n/D, where X and Y are the subsets of the square {0,1,2}^2 with the numbers a and b. The number of a set is the sum of 2^(i+3j) over its points (i,j), so bit i+3j (bit 0 is the lowest) belongs to the point (i,j). X is the part S_0 in the layer at the face, and Y is the part S_1 in the middle layer.
 - `f a b n` means f(X,Y) = n/D, where X and Y are the subsets of the rectangle {0,1,2} x {0,1,2,3} with the numbers a and b, and bit i+3j belongs to the point (i,j), 0 <= i <= 2, 0 <= j <= 3. X lies in the layer that is nearer to the face.
 
-One pair is listed for each orbit. The values on the other pairs of the orbit follow from g(hX,hY) = g(X,Y) for the eight symmetries h of the square, g(Y,X) = -g(X,Y), and f(hX,hY) = f(X,Y) for the four symmetries h of the rectangle. On every orbit that is not listed the value is 0. The programs verify the functions as they read them; the output must show 4429 values of g and 11500 of f for `bound_14_27.txt`.
+One pair is listed for each orbit. The values on the other pairs of the orbit follow from g(hX,hY) = g(X,Y) for the eight symmetries h of the square, g(Y,X) = -g(X,Y), and f(hX,hY) = f(X,Y) for the four symmetries h of the rectangle. On every orbit that is not listed the value is 0. The programs verify the functions as they read them: they stop with an error at a line that is not of this form, at a pair that receives two different values (an orbit listed twice, or an orbit of g that the exchange of the two sets maps to itself with a value other than 0), and at a set number out of range. The output must show 4429 values of g and 11500 of f for `bound_14_27.txt`.
 
 ## Theorem C and the five leapers of Section 6
 
@@ -54,7 +54,7 @@ The two programs for the 60 systems are written separately; only the lines that 
 
 | Statement | What is checked | Command | Expected output | Run time |
 |---|---|---|---|---|
-| Table 2, the table of the twelve types, Lemma 5.1 | every entry of the tables, read from the source of the paper; the count of cells for every row; the case distinction for every pattern of the inner cells; the pairs of 9-cubes that can send to one cube | `python knight_table.py` | `rows read: 12 with 93 reasons (ii)`; twelve lines with `ok`; `the 12 rows and their quarter turns are the 48 nine-sets, each once: ok`; `only two of row 5 with opposite centres, and then at most 6 cells: ok`; `PASS` | 1 s |
+| Table 2, the table of the twelve types, Lemma 5.1 | every entry of the tables, read from the source of the paper; the count of cells for every row; the case distinction for every pattern of the inner cells; the pairs of 9-cubes that can send to one cube | `python knight_table.py` | `rows read: 12 with 93 reasons (ii)`; the twelve lines `row 1` to `row 12` end with `ok`; `the 12 rows and their quarter turns are the 48 nine-sets, each once: ok`; `only two of row 5 with opposite centres, and then at most 6 cells: ok`; `PASS` | 1 s |
 | control: one reason in row 2 changed | the same | `python knight_table.py control` | the line of row 2 ends with `WRONG`; `FAIL` | 1 s |
 
 ## Folders and files
@@ -67,7 +67,7 @@ The two programs for the 60 systems are written separately; only the lines that 
 
 ## Lean formalization
 
-The folder `lean` holds three Lean 4 files (Lean 4.36.0 with Mathlib) that prove part of the results: `Grid3.lean` the lower bound in Theorem B; `Leaper.lean` Lemma 3.1, Theorem A(a) and the set for the (4,5)-leaper; `Knight.lean` Lemma 2.2, Table 2, Lemma 5.1 and Theorem D. The upper bound in Theorem B, Theorem A(b), Theorem C and the results of Section 6 are not formalized. `lean/README.md` lists the theorems with the statements of the paper, the definitions, and how to compile the files.
+The folder `lean` holds four Lean 4 files (Lean 4.36.0 with Mathlib) that prove part of the results: `Grid3.lean` the lower bound in Theorem B; `Leaper.lean` Lemma 3.1, Theorem A(a) and the set for the (4,5)-leaper; `Knight.lean` Lemma 2.2, Table 2, Lemma 5.1 and Theorem D; `Four.lean` the kernel of the map of Section 2.2, Proposition 3.3 (the lower bound in Theorem C(a)), Proposition 6.5, and the arithmetic of Lemma 4.2 and of Table 3 from equation (2) and Lemma 4.1(d), which it takes as hypotheses. The upper bound in Theorem B, Theorem A(b), Lemma 4.1 and with it the upper bound in Theorem C(a), Theorem C(b) and the other results of Section 6 are not formalized. `lean/README.md` lists the theorems with the statements of the paper, the definitions, and how to compile the files.
 
 ## Exact arithmetic
 
